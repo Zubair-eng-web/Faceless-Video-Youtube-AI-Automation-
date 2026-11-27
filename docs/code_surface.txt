@@ -1,0 +1,1115 @@
+## app/__init__.py
+
+## app/agents/__init__.py
+
+## app/agents/insights_agent.py
+class Insights
+def format_rows(videos: list[dict])
+def generate_insights(videos: list[dict], client)
+def insights_from_videos(videos: list[dict])
+
+## app/agents/research_agent.py
+def suggest_topics(niche: str, client, count: int=5, language: str='English', trends: list[str] | None=None)
+
+## app/agents/script_agent.py
+def generate_script(topic: str, client, language: str='English', target_seconds: int=40)
+
+## app/agents/seo_agent.py
+class SEODraft
+class SEOPack
+    def full_description(self)
+def clean_hashtag(tag: str)
+def normalize_hashtags(tags, max_count: int=MAX_HASHTAGS)
+def trim_title(title: str, max_len: int=TITLE_MAX)
+def clean_tags(tags, max_chars: int=TAGS_MAX_CHARS)
+def finalize_seo(draft: SEODraft)
+def generate_seo(board: Storyboard, client, language: str | None=None)
+
+## app/api/__init__.py
+
+## app/api/auth.py
+class AuthUnavailable
+class EmailNotVerified
+def load_env(name: str)
+def load_token()
+class SupabaseVerifier
+    def from_env(cls)
+    def verify(self, jwt: str)
+def identify(request, token: str, verifier)
+def install_auth(app, token=None, verifier=None)
+
+## app/api/chat_routes.py
+class Turn
+class ChatBody
+def register_chat_routes(app: FastAPI, client_factory=None)
+
+## app/api/isolation.py
+def install_isolation(app, path)
+
+## app/api/limits.py
+class LimitsIn
+def install_limits(app, path)
+
+## app/api/long_routes.py
+class LongRequest
+class SeriesCreate
+def register_long_routes(app: FastAPI, path, runner=None, lock=None, output_dir=None)
+
+## app/api/main.py
+def load_fact_check(run_dir)
+def video_out(row: dict)
+def create_app(db_path=None, runner=None, uploader=None, auto_publish=None, stats_fn=None, insights_fn=None, auto_produce=None, redoer=None, api_token=None, auth_verifier=None)
+
+## app/api/multi_routes.py
+class SuggestReq
+class PlanReq
+class OutlineReq
+class StartReq
+def register_multi_routes(app: FastAPI, path, runner=None, lock=None, output_dir=None, client_factory=None)
+
+## app/api/originality_routes.py
+def register_originality_routes(app: FastAPI, path)
+
+## app/api/production_routes.py
+class ScheduleSettings
+def register_production_routes(app, path, auto_produce: bool, stats_fn, insights_fn)
+
+## app/api/publish_routes.py
+class ScheduleRequest
+def register_publish_routes(app, path, uploader, video_out, auto_publish: bool)
+
+## app/api/runner.py
+def pick_topic(topics, used)
+def default_runner(topic, niche, language, seconds, voice, used_topics, branding=None)
+
+## app/api/schemas.py
+class ChannelCreate
+class GenerateRequest
+
+## app/api/settings_routes.py
+def register_settings_routes(app: FastAPI, env_path=None)
+
+## app/api/shayari_routes.py
+class ShayariRequest
+class TickBody
+def default_runner(**kw)
+def register_shayari_routes(app, path, runner=None)
+
+## app/api/usage_routes.py
+def register_usage_routes(app: FastAPI, path)
+
+## app/api/variation_routes.py
+class VariationRequest
+def register_variation_routes(app, path, runner, spawn=None)
+
+## app/api/video_routes.py
+def output_root(root=None)
+def remove_run_dir(video: dict, root: Path)
+def download_name(video: dict)
+def register_video_manage_routes(app: FastAPI, path, output_dir=None)
+
+## app/api/youtube_oauth_routes.py
+def install_youtube_oauth(app, path, web=youtube_web, tokens_dir=None)
+
+## app/core/__init__.py
+
+## app/core/analytics.py
+def engagement_rate(views, likes, comments)
+def summarize(videos: list[dict])
+
+## app/core/config.py
+class Settings
+    def ensure_dirs(self)
+    def missing_keys(self)
+
+## app/core/context.py
+def scoped_user_id()
+
+## app/core/db.py
+class NotFoundError
+class DuplicateChannelError
+class InvalidTransitionError
+def connect(db_path)
+def init_db(db_path)
+def create_channel(db_path, name: str, niche: str='', language: str='English', voice=None)
+def list_channels(db_path)
+def get_channel(db_path, channel_id: int)
+def delete_channel(db_path, channel_id: int)
+def create_job(db_path, channel_id, topic: str, language: str)
+def get_video(db_path, video_id: int)
+def list_videos(db_path, status=None, channel_id=None, limit: int=50)
+def transition(db_path, video_id: int, new_status: str, allowed_from)
+def finish_video(db_path, video_id: int, result)
+def fail_video(db_path, video_id: int, error: str)
+def used_topics(db_path, channel_id)
+def mark_stale_jobs(db_path)
+def stats(db_path)
+def set_channel_branding(db_path, channel_id: int, branding_json)
+def set_run_dir(db_path, video_id: int, run_dir)
+def delete_video(db_path, video_id: int)
+
+## app/core/db_limits.py
+def default_limits()
+def get_limits(db_path, user_id)
+def set_limits(db_path, user_id, daily_videos: int, daily_gemini: int)
+def videos_today(db_path, user_id, day=None)
+def is_unlimited(user)
+def check_video_quota(db_path, user)
+def user_can_produce(db_path, user_id)
+def add_gemini(db_path, user_id, n: int=1)
+def gemini_today(db_path, user_id, day=None)
+class GeminiLimitError
+def consume_gemini(db_path, user, n: int=1)
+
+## app/core/db_production.py
+def normalize_time(text: str)
+def set_channel_schedule(db_path, channel_id: int, daily_videos: int, produce_at: str, video_seconds: int=40)
+def scheduled_channels(db_path)
+def count_today(db_path, channel_id: int, day: str)
+def published_with_youtube_id(db_path)
+def published_videos(db_path)
+def update_video_stats(db_path, video_id: int, views: int, likes: int, comments: int)
+
+## app/core/db_publish.py
+def parse_when(value: str)
+def schedule_video(db_path, video_id: int, when: str)
+def unschedule_video(db_path, video_id: int)
+def claim_for_publish(db_path, video_id: int)
+def finish_publish(db_path, video_id: int, youtube_id: str, privacy: str, note=None)
+def fail_publish(db_path, video_id: int, error: str)
+def release_publish(db_path, video_id: int, note: str)
+def retry_publish(db_path, video_id: int)
+def due_videos(db_path, now_iso: str, limit: int=10)
+def published_today(db_path, day: str)
+def mark_stale_publishes(db_path)
+
+## app/core/db_series.py
+def create_series(db_path, name: str, channel_id=None, narrator: str='', tone: str='', audience: str='', visual: dict | None=None)
+def get_series(db_path, series_id: int)
+def list_series(db_path, channel_id=None)
+def next_episode_no(db_path, series_id: int)
+def attach_episode(db_path, video_id: int, series_id: int)
+def structure_from_script(script)
+def save_structure(db_path, series_id: int, script)
+def structure_note(structure: dict | None)
+def series_style(series: dict, episode: int | None=None)
+def series_transition(series: dict)
+
+## app/core/db_users.py
+def ensure_user(db_path, user)
+def get_user(db_path, user_id)
+def list_users(db_path)
+def is_admin(user)
+def owner_filter(user)
+def can_see(row, user)
+def set_owner(db_path, table: str, row_id: int, user)
+
+## app/core/models.py
+class TopicIdea
+class TopicList
+class SceneDraft
+class ScriptDraft
+class Scene
+class Storyboard
+    def total_duration(self)
+    def full_narration(self)
+
+## app/core/storyboard.py
+def estimate_duration(text: str)
+def build_storyboard(draft: ScriptDraft, language: str='English')
+
+## app/pipeline.py
+class PipelineError
+class PipelineResult
+def core_video(run_dir, video)
+def slugify(text: str, max_len: int=40)
+def run_pipeline(topic: str, gemini, http, language: str='English', target_seconds: int=40, voice: str | None=None, out_root=None, progress=print, now=datetime.now, script_fn=generate_script, voiceover_fn=generate_voiceover, clips_fn=collect_clips, render_fn=render_video, seo_fn=generate_seo, frame_fn=extract_frame, thumb_fn=make_thumbnail, check_fn=check_video, fact_fn=run_fact_check, branding=None)
+
+## app/services/__init__.py
+
+## app/services/ai_image.py
+class AIImageError
+def build_prompt(scene, title: str, portrait: bool=False)
+def generate_image(prompt, client=None, model=None)
+def kenburns_args(image_path, out_path, seconds: float, width: int, height: int, fps: int, zoom_in: bool=True)
+def make_kenburns(image_path, out_path, seconds, width, height, fps, zoom_in=True, runner=subprocess.run)
+def make_scene_clip_fn(cache_dir, client=None, max_images: int=6, image_fn=generate_image, video_fn=make_kenburns, width=None, height=None, fps=None, log=print)
+
+## app/services/api_key.py
+class KeyBody
+class _Ping
+def clean_key(raw)
+def mask(key)
+def field_name()
+def current_key()
+def classify(exc)
+def check_key(key, client_cls=None)
+def save_env(env_path, key: str)
+def apply_key(key: str)
+def get_status(force: bool=False)
+def set_key(raw, env_path=None, checker=None)
+
+## app/services/app_settings.py
+class SettingsError
+def default_env_path()
+def normalize(key: str, value)
+def read_env_file(path)
+def get_app_settings(env_path=None)
+def write_env_values(path, values: dict)
+def update_app_settings(updates: dict, env_path=None)
+
+## app/services/audio_mix.py
+def sfx_filters(starts: list[float], sfx_index: int, volume: float=0.35, out_label: str='sfx')
+def build_audio_graph(voice: str, music: str | None=None, sfx: str | None=None, duck: bool=True, out: str='aout')
+
+## app/services/background.py
+def build_jobs(db_path, runner, publish_job, publish_enabled: bool, produce_enabled: bool)
+
+## app/services/branding.py
+def normalize_hex(value: str)
+def ass_bgr(hex_color: str)
+def ass_style_color(hex_color: str)
+def ass_tag_color(hex_color: str)
+class Branding
+def resolve_file(path, base_dir=None)
+def logo_overlay_filters(video: str, logo_index: int, out: str, video_width: int, position: str='top-right', opacity: float=0.8, width_frac: float=0.18, margin: int=40)
+def branding_from_row(row)
+def probe_clip(path, runner=subprocess.run)
+def build_concat_graph(infos, width: int, height: int, fps: int)
+def add_intro_outro(video, intro, outro, out_dir, width, height, fps, runner=subprocess.run, probe=probe_clip)
+
+## app/services/captions.py
+def fmt_time(seconds: float)
+def group_words(words: list[WordTiming], max_words: int=3, max_chars: int=18)
+def build_ass(words: list[WordTiming], width: int=1080, height: int=1920, font: str='Arial', font_size: int=78, margin_v: int=480, max_words: int=3, max_chars: int=18, uppercase: bool=True, highlight_color: str | None=None, text_color: str | None=None)
+
+## app/services/captions_source.py
+def probe_audio(path, runner=subprocess.run)
+def words_from_run(run_dir, probe=probe_audio)
+def build_run_srt(run_dir, out_path=None, probe=probe_audio)
+
+## app/services/captions_srt.py
+class CaptionError
+def lang_code(language: str)
+def fmt_srt_time(seconds: float)
+def cues_from_words(words, max_chars: int=42, max_seconds: float=5.0, pause: float=0.8)
+def build_srt(cues, min_seconds: float=0.3)
+def write_srt(cues, path)
+def has_caption_scope(channel_id, tokens_dir=None)
+def upload_caption(service, video_id: str, srt_path, language: str, name: str='', media_cls=MediaFileUpload)
+
+## app/services/chat_assistant.py
+class Suggestion
+class ChatReply
+def build_prompt(message: str, history)
+def clean(reply: ChatReply)
+def chat(client, message: str, history=())
+
+## app/services/comment_drafts.py
+class CommentError
+class ReplyDraft
+def fetch_comments(service, youtube_id, max_results: int=50)
+def draft_comments(db_path, video_id, comments, client, title: str='', max_new: int=MAX_NEW_DRAFTS)
+def list_drafts(db_path, video_id=None, status=None)
+def approve(db_path, draft_id, text=None)
+def reject(db_path, draft_id)
+def post_approved(db_path, draft_id, service)
+
+## app/services/compliance.py
+def setting(name, default)
+def guard_enabled()
+def script_text(run_dir)
+def similarity(a: str, b: str)
+def unlicensed_tracks(music_dir=None)
+def check_compliance(db_path, video, music_dir=None)
+def env_value(name, default='')
+def synthetic_disclosure()
+def min_gap_minutes()
+def minutes_since_last_publish(db_path, now=None)
+
+## app/services/fact_check.py
+class ClaimCheck
+class FactCheckReport
+    def wrong(self)
+    def doubtful(self)
+    def unresolved_wrong(self)
+    def summary(self)
+def build_prompt(board)
+def check_board(board, ask_fn, auto_fix: bool=True)
+class FactCheckDraft
+def run_fact_check(board, gemini, auto_fix: bool=True)
+
+## app/services/fonts.py
+def normalize_language(language: str)
+def is_latin_language(language: str)
+def is_rtl(language: str)
+def script_hint(language: str)
+def installed_families(fonts_dir)
+def font_for_language(language: str, fonts_dir=None)
+def caption_style(language: str, fonts_dir=None)
+def needs_complex_layout(text: str)
+def font_for_text(text: str, fonts_dir=None)
+
+## app/services/gemini_client.py
+class GeminiError
+class GeminiClient
+    def generate_json(self, prompt: str, schema: type[T], system: str | None=None, temperature: float=0.9)
+def make_gemini_client(model: str | None=None)
+
+## app/services/long_clips.py
+def clip_is_usable(path)
+class ClipReport
+def score_long(c, needed: float)
+def pick_long(candidates, needed: float, used)
+def long_query_options(scene, title: str)
+def collect_long_clips(board, client, api_key=None, cache_dir=None, run_dir=None, max_scenes=None, progress=print, search_fn=None, download_fn=None, sleep=time.sleep, throttle: float=0.65, check_fn=clip_is_usable, ai_fn=None, veo_fn=None)
+
+## app/services/long_factcheck.py
+class ChapterFact
+class LongFactReport
+    def grounded(self)
+    def sources(self)
+    def fixed_scenes(self)
+    def unresolved_wrong(self)
+    def needs_review(self)
+    def to_fact_report(self)
+    def summary(self)
+def extract_json(text)
+def make_grounded_fn(gemini)
+def fact_check_long(script: LongScript, gemini, run_dir=None, grounded_fn=None, grounded=None, auto_fix=None, progress=print)
+
+## app/services/long_narration.py
+class NarrationConfig
+    def from_env(cls)
+def prepare_text(text: str, language: str='English')
+def parse_mean_volume(stderr: str)
+def measure_volume(path)
+def process_scene(path, gain_db: float, pad_seconds: float)
+def normalize_loudness(path, lufs: float)
+class SceneMeta
+class NarrationReport
+    def summary(self)
+def generate_long_voiceover(script: LongScript, out_dir, cfg=None, max_scenes=None, synth=edge_synthesize, duration_fn=audio_duration, trim_fn=trim_audio, measure_fn=measure_volume, process_fn=process_scene, concat_fn=concat_audio, normalize_fn=normalize_loudness, max_attempts=6, sleep=time.sleep, progress=print)
+
+## app/services/long_package.py
+class LongSEODraft
+class LongPackage
+def fmt_ts(seconds: float)
+def chapter_timestamps(chapters, voiceover, total: float, min_gap: float=MIN_CHAPTER_SECONDS)
+def normalize_long_hashtags(tags, max_count: int=MAX_HASHTAGS)
+def build_description(summary: str, chapters, credits: str, hashtags)
+def generate_long_seo(board, chapter_titles, client)
+def build_long_package(script, board, clips, voiceover, run_dir, video_path, client=None, force=False, draft_fn=generate_long_seo, frame_fn=extract_frame, thumb_fn=make_thumbnail, progress=print)
+
+## app/services/long_pipeline.py
+def read_progress(run)
+def write_progress(run, **kw)
+def st_script(c)
+def st_validate(c)
+def st_factcheck(c)
+def st_narration(c)
+def st_clips(c)
+def st_render(c)
+def st_quality(c)
+def st_package(c)
+def run_stages(c, stages=None)
+def to_result(c)
+def run_long_pipeline(topic, language, minutes, run_dir, client, http, voice=None, style=None, transition=0.4, log=print)
+def default_long_runner(topic, language, minutes, voice, run_dir, style=None, transition=0.4)
+
+## app/services/long_quality.py
+class QAIssue
+class QAReport
+    def errors(self)
+    def warnings(self)
+    def ok(self)
+    def summary(self)
+def load_long_run(run, scenes: int=0)
+def check_coverage(board, clips, voiceover)
+def check_timing(voiceover)
+def check_captions(board, voiceover)
+def parse_audio_stats(stderr: str)
+def check_audio_stats(st: dict)
+def analyze_audio(path)
+def find_black(path)
+def check_long_quality(script, board, clips, voiceover, run_dir, video_path, skip_black=False, audio_fn=analyze_audio, black_fn=find_black, probe_fn=probe_video)
+
+## app/services/long_render.py
+def plan_chunks(n: int, chapter_ends, max_scenes: int=MAX_CHUNK_SCENES)
+def chunk_words(words, t0: float, t1: float)
+def chunk_filter(durations: list[float], t: float, fonts: bool, ass_name: str)
+def chunk_signature(scenes, by_scene, width, height, fps, t)
+def render_long_video(board, clips, voiceover, out_dir, chapter_ends=(), fonts_dir=None, music_dir=None, transition: float=0.4, duck: bool=True, sfx: bool=True, width=None, height=None, fps=None, crf: int=21, max_chunk_scenes: int=MAX_CHUNK_SCENES, runner=run_ffmpeg, black_fn=detect_leading_black, rng=random, progress=print)
+
+## app/services/long_research.py
+class ResearchFactDraft
+class ChapterResearchDraft
+class ResearchDraft
+class ResearchFact
+class ChapterResearch
+class ResearchReport
+    def total_facts(self)
+    def facts_for(self, idx0: int)
+    def summary(self)
+def research_prompt(topic: str, outline: Outline)
+def make_research_grounded_fn(gemini)
+def research_long(topic, outline: Outline, gemini, language='English', run_dir=None, grounded_fn=None, grounded=None, progress=print)
+
+## app/services/long_script.py
+class LongScriptError
+class LongConfig
+    def from_env(cls)
+class SeriesStyle
+class ChapterPlan
+class Outline
+class ChapterDraft
+class ChapterInfo
+class LongScript
+def clamp_minutes(minutes: float, cfg: LongConfig)
+def chapter_count(minutes: float)
+def chapter_targets(total_words: int, n: int)
+def words_per_scene(cfg: LongConfig)
+def word_count(text: str)
+def split_scene(text: str, max_words: int)
+def outline_prompt(topic, language, minutes, n_chapters, style, note='')
+def chapter_prompt(topic, language, style, outline, idx, target_words, target_scenes, prev_tail, note='', facts=None)
+def make_client(cfg: LongConfig | None=None)
+def get_outline(topic, client, minutes, language, style, cfg, run_dir, progress, warnings)
+def get_chapter(topic, client, language, style, outline, idx, target_words, cfg, run_dir, prev_tail, progress, warnings, facts=None)
+def generate_long_script(topic, client, minutes=10, language='English', style=None, run_dir=None, cfg=None, progress=print, researcher=None)
+
+## app/services/long_validation.py
+class Issue
+class ValidationReport
+    def errors(self)
+    def warnings(self)
+    def ok(self)
+def validate_script(script: LongScript, cfg: LongConfig | None=None)
+def save_validation(report: ValidationReport, run_dir)
+
+## app/services/long_visuals.py
+class VisualReport
+    def ok(self)
+    def summary(self)
+class CreditEntry
+def build_visual_report(board, clips)
+def build_credits(clips)
+def credits_text(credits)
+def save_visuals(run_dir, board, clips)
+
+## app/services/maintenance.py
+def backup_db(db_path, backup_dir=None, keep: int=7, now=datetime.now)
+def rotate_logs(log_dir, max_bytes: int=5 * 1024 * 1024)
+def find_deletable_runs(runs_dir, videos, days: float=14, now=time.time)
+def delete_runs(items)
+
+## app/services/multitopic.py
+def clean_topics(topics, limit=MAX_TOPICS)
+def add_topic(topics, text)
+def remove_topic(topics, index)
+def edit_topic(topics, index, text)
+def move_topic(items, index, delta)
+def allocate(total_seconds, weights, min_seconds=MIN_TOPIC_SECONDS)
+def adjust(durations, index, new_seconds, min_seconds=MIN_TOPIC_SECONDS)
+def words_for(seconds, wpm=WORDS_PER_MINUTE)
+def fmt(seconds)
+def validate_plan(topics, durations, total_minutes)
+def build_plan(main_topic, topics, total_minutes, weights=None)
+
+## app/services/multitopic_ai.py
+class Suggestions
+class TopicWeight
+class Weights
+class OutlineTopic
+class MultiOutline
+def suggest_topics(client, main_topic, n=5, existing=(), language='English')
+def score(item)
+def weigh_topics(client, main_topic, topics)
+def smart_plan(client, main_topic, topics, total_minutes)
+def outline_prompt(plan, language='English')
+def build_outline(client, plan, language='English', run_dir=None, force=False)
+
+## app/services/multitopic_gen.py
+def outline_from_state(state)
+def topic_targets(state, cfg)
+def topic_status(run_dir, state)
+def generate_multi_script(state, client, run_dir, cfg=None, progress=print, researcher=None)
+def st_multi_script(c)
+def multi_stages()
+def run_multi_pipeline(run_dir, client, http, voice=None, transition=0.4, log=print)
+def default_multi_runner(run_dir, voice=None, transition=0.4)
+
+## app/services/multitopic_state.py
+class NotApprovedError
+def new_state(plan, language='English')
+def plan_of(state)
+def signature(state)
+def load_state(run_dir)
+def save_state(run_dir, state)
+def set_outline(state, outline)
+def update_plan(state, topics, durations)
+def edit_outline(state, title=None, hook=None)
+def edit_outline_topic(state, index, summary=None, key_points=None)
+def approve(state)
+def is_approved(state)
+def require_approved(run_dir)
+
+## app/services/music.py
+def track_mood(path, root)
+def list_tracks(music_dir)
+def mood_from_text(text: str, default: str='calm')
+def pick_track(music_dir, mood: str | None=None, rng=random)
+
+## app/services/notify.py
+def configured()
+def notify(text: str, key: str | None=None, cooldown: int=3600, client=None)
+
+## app/services/oauth_google.py
+def make_pkce()
+def start_google(auth, redirect_base, path=PENDING, clock=time.time)
+def finish_google(auth, code, state, path=PENDING, clock=time.time)
+
+## app/services/originality.py
+class OriginalityDraft
+def min_score()
+def build_prompt(topic, text: str)
+def check_originality(video, gemini, now=datetime.now)
+def load_report(run_dir)
+
+## app/services/pexels.py
+class PexelsError
+class StockCandidate
+def reset_limits()
+def parse_video(video: dict)
+def search_videos(query, client, api_key=None, cache_dir=None, per_page=20, max_attempts=3, sleep=time.sleep, now=time.time, orientation=None)
+def download_clip(candidate, client, cache_dir=None, max_attempts: int=3, sleep=time.sleep)
+
+## app/services/pixabay.py
+class PixabayError
+class ClipCandidate
+    def is_portrait(self)
+class SceneClip
+def parse_hit(hit: dict)
+def search_videos(query: str, client: httpx.Client, api_key: str | None=None, cache_dir=None, per_page: int=20, max_attempts: int=3, sleep=time.sleep, now=time.time)
+def score(candidate: ClipCandidate, needed_seconds: float)
+def pick_best(candidates: list[ClipCandidate], needed_seconds: float, used=())
+def query_options(query: str, title: str)
+def download_clip(candidate: ClipCandidate, client: httpx.Client, cache_dir=None, max_attempts: int=3, sleep=time.sleep)
+def collect_clips(board: Storyboard, client: httpx.Client, api_key: str | None=None, cache_dir=None, max_scenes: int | None=None, sleep=time.sleep)
+
+## app/services/production.py
+def run_one(db_path, runner, channel, lock=JOB_LOCK)
+def produce_due(db_path, runner, now=datetime.now, lock=JOB_LOCK)
+
+## app/services/publisher.py
+class PublishError
+def prepare_publish(db_path, video_id: int)
+def execute_publish(db_path, video: dict, uploader=upload_to_youtube, privacy: str='private')
+def run_publish(db_path, video: dict, uploader=upload_to_youtube, privacy: str='private')
+def publish_due(db_path, uploader=upload_to_youtube, daily_limit: int=5, privacy: str='private', now=datetime.now)
+
+## app/services/quality.py
+class QualityError
+class Issue
+class QualityReport
+    def errors(self)
+    def warnings(self)
+    def passed(self)
+def parse_black_segments(log: str)
+def parse_silences(log: str, total_duration: float)
+def parse_mean_volume(log: str)
+def parse_ass_dialogues(text: str)
+def probe_media(path)
+def analyze_media(path)
+def check_video(video_path, voiceover: Voiceover, board: Storyboard, clips: list[SceneClip], captions_path, expected_size: tuple[int, int]=(1080, 1920), probe=probe_media, analyze=analyze_media, caption_mode: str='words')
+
+## app/services/redo.py
+class RedoError
+class SceneEdit
+class RedoRequest
+def load_storyboard_view(run_dir)
+def apply_edits(board, edits)
+def redo_run(run_dir, edits=(), http=None, gemini=None, branding=None, progress=print, voiceover_fn=None, clips_fn=None, render_fn=None, seo_fn=None, frame_fn=None, thumb_fn=None, check_fn=None, fact_fn=None)
+def default_redo(run_dir, edits=(), branding=None)
+
+## app/services/scheduler.py
+class Job
+def safe_job(job)
+def make_multi_lifespan(jobs)
+def make_lifespan(job, minutes: int, enabled: bool)
+
+## app/services/sfx.py
+def whoosh_args(out_path, duration: float=0.5)
+def ensure_whoosh(cache_dir, runner=subprocess.run)
+def transition_starts(durations: list[float], transition: float, lead: float=0.1)
+
+## app/services/shayari_audiofp.py
+def fingerprint(path, hop=HOP)
+def similarity(a, b)
+
+## app/services/shayari_captions.py
+def choose_font(language, fonts_dir=None)
+def font_metrics(family)
+def wrap_line(line, max_chars)
+def plan_layout(poem, family, width)
+def line_start_times(lines, scene_start, scene_end, words, lead=LEAD)
+def credit_text(poem)
+def build_poem_ass(poem, voiceover, *, width=1080, height=1920, family=None, fonts_dir=None, credit=None, y_frac=0.6)
+def make_render_runner(ass_text, inner=None)
+def render_poem_video(board, clips, voiceover, poem, out_dir, *, music_dir=None, fonts_dir=None, width=None, height=None, credit=None, transition=0.8, runner=None, render_fn=None, **render_kwargs)
+
+## app/services/shayari_checklist.py
+def load_ticks(run_dir)
+def set_tick(run_dir, key, done=True)
+def build_checklist(db_path, run_dir, runs_root=None)
+
+## app/services/shayari_core.py
+class ShayariError
+class ShayariDisabledError
+def enabled()
+def require_enabled()
+def write_json(path, data)
+def read_json(path)
+
+## app/services/shayari_emotion.py
+class UnitDraft
+class AnalysisDraft
+def normalize_emotion(value)
+def build_prompt(poem)
+def finalize(draft, poem, now=datetime.now)
+def fallback_analysis(poem, now=datetime.now)
+def analyze_poem(poem, client=None, *, run_dir=None, db_path=None, video_id=None, use_fallback_on_error=True, now=datetime.now)
+def apply_overrides(analysis, overrides)
+def unit_info(analysis, index)
+def save_analysis(run_dir, analysis)
+def load_analysis(run_dir)
+
+## app/services/shayari_grounded.py
+def build_prompt(poem)
+def parse(text)
+def check_grounded(run_dir, gemini=None, grounded_fn=None, now=datetime.now)
+def load_report(run_dir)
+def evaluate(report, rights_type)
+
+## app/services/shayari_ledger.py
+def sha256_of(path)
+def record_asset(db_path, asset_type, name, source='', license_name='', *, video_id=None, run_dir=None, license_url='', model='', prompt='', params=None, seed=None, path=None, sha256='', cost_usd=0.0, notes='', now=datetime.now)
+def list_assets(db_path, video_id=None, run_dir=None)
+def unlicensed_assets(db_path, video_id=None, run_dir=None)
+def summary(db_path, video_id=None, run_dir=None)
+def export_json(db_path, run_dir, video_id=None, now=datetime.now)
+
+## app/services/shayari_music.py
+def derive_seed(text, emotion, salt='')
+def scale_pitch(base, scale, degree)
+def compose(emotion, intensity, seconds, seed, melodic=False)
+def synthesize(comp, seconds, seed, sr=SR)
+def write_wav(path, audio, sr=SR)
+def write_midi(path, notes, bpm, tpq=480)
+def generate_music(poem, analysis, out_dir, *, seconds, seed=None, salt='', emotion=None, melodic=False, db_path=None, video_id=None, run_dir=None)
+
+## app/services/shayari_pipeline.py
+def run_shayari_pipeline(text, *, language=None, rights=None, title='', unit='auto', voice=None, gender='female', visual_mode=None, out_root=None, db_path=None, video_id=None, gemini=None, http=None, resume_dir=None, stop_after=None, recording=None, recording_confirmed=False, style='tarannum', progress=print, now=datetime.now, analyze_fn=None, voice_fn=None, music_fn=None, clips_fn=None, render_fn=None, seo_fn=None, frame_fn=extract_frame, thumb_fn=make_thumbnail, check_fn=check_video, similarity_fn=None)
+
+## app/services/shayari_pronounce.py
+def load_rules(path=None)
+def add_rule(word, spelling, path=None)
+def apply(text, language, rules=None)
+
+## app/services/shayari_scenes.py
+def plan(poem, analysis, voiceover=None, seed=None, salt='')
+def plan_scenes(poem, analysis, voiceover=None, seed=None, salt='')
+def save_plan(run_dir, result)
+def resolve_visual_mode(mode=None)
+def used_clip_ids(db_path=None, runs_root=None, exclude_run=None, max_runs=300)
+def record_clips(db_path, clips, run_dir=None, video_id=None)
+def collect_poem_clips(board, http, *, run_dir=None, db_path=None, video_id=None, visual_mode=None, avoid_ids=None, search_fn=None, download_fn=None, ai_fn=None, progress=print)
+
+## app/services/shayari_seo.py
+def poet_name(poem)
+def build_prompt(poem, analysis)
+def fallback_draft(poem, analysis)
+def generate_shayari_seo(poem, analysis, client=None)
+def make_shayari_thumbnail(run_dir, seo, *, frame_fn, thumb_fn, font_path=None, at=1.0)
+
+## app/services/shayari_similarity.py
+def text_similarity(a, b)
+def dhash(path, size=8)
+def hamming(a, b)
+def check_similarity(run_dir, *, runs_root=None, db_path=None, max_runs=300)
+
+## app/services/shayari_sindhi.py
+class UnitProsody
+class PlanDraft
+def load_profile(path=None)
+def build_plan_prompt(poem, analysis)
+def finalize_plan(draft, poem, analysis, profile, source='gemini')
+def make_plan(poem, analysis, client=None, run_dir=None, profile=None)
+def spoken_text(unit, rules=None)
+def build_tts_prompt(unit, row, profile, style='tarannum', rules=None)
+def make_gemini_synth(model=None)
+def trim_tail_glitch(a, sr=SR, scale=32768.0)
+def write_pcm_wav(path, pcm)
+def pick_voice(gender, voice=None)
+def build_sindhi_voiceover(poem, analysis, out_dir, *, plan=None, gender='female', voice=None, style='tarannum', client=None, synth_fn=None, duration_fn=None, concat_fn=None, silence_fn=None, convert_fn=None, max_attempts=3, sleep=time.sleep, db_path=None, video_id=None, run_dir=None, **_ignored)
+
+## app/services/shayari_sindhi_letters.py
+def foreign_letters(text)
+def check_warnings(text)
+
+## app/services/shayari_text.py
+def detect_language(text)
+def normalize_text(text, language=None)
+def split_units(text, unit='auto', lines_per_unit=2)
+def estimate_seconds(units)
+def validate_rights(decl, today_year=None)
+def build_poem(text, language=None, rights=None, title='', unit='auto', now=datetime.now)
+def assert_ready(poem)
+def save_poem(run_dir, poem)
+def load_poem(run_dir)
+
+## app/services/shayari_voice.py
+def delivery_profile(emotion, intensity=5, overrides=None)
+def tts_text(lines, language)
+def choose_voice(language, voice=None, gender='male')
+def make_synth(pitch='+0Hz')
+def make_silence(seconds, path, runner=subprocess.run)
+def convert_to_mp3(src, dst, runner=subprocess.run)
+def build_voiceover(poem, analysis, out_dir, *, voice=None, gender='male', overrides=None, style='spoken', synth_factory=None, duration_fn=None, concat_fn=None, silence_fn=None, max_attempts=3, sleep=time.sleep, db_path=None, video_id=None, run_dir=None)
+def ingest_recording(poem, audio_path, out_dir, *, owner_confirmed=False, speaker='', db_path=None, video_id=None, run_dir=None, duration_fn=None, convert_fn=None)
+
+## app/services/short_clips.py
+def collect_short_clips(board, client, api_key=None, cache_dir=None, max_scenes=None, sleep=time.sleep, search_fn=None, download_fn=None, ai_fn=None, progress=print, veo_fn=None)
+
+## app/services/stock.py
+def search_videos(query, client, api_key=None, cache_dir=None, per_page=20, max_attempts=3, sleep=time.sleep, now=time.time, pexels_key=None, orientation=None)
+def search_landscape(query, client, **kwargs)
+def download_clip(candidate, client, cache_dir=None, max_attempts: int=3, sleep=time.sleep)
+
+## app/services/supabase_auth.py
+class AuthError
+def check_email(email)
+def check_password(password)
+class SupabaseAuth
+    def from_env(cls)
+    def sign_up(self, email, password)
+    def sign_in(self, email, password)
+    def refresh(self, refresh_token)
+    def send_reset_code(self, email)
+    def verify_reset_code(self, email, code)
+    def update_password(self, access_token, new_password)
+    def sign_out(self, access_token)
+    def needs_refresh(self, session, margin: int=60)
+
+## app/services/thumb_ab.py
+class ThumbABError
+def probe_duration(video_path, runner=subprocess.run)
+def list_variants(db_path, video_id)
+def create_variants(db_path, video_id, base_thumb, video_path, texts, out_dir, duration=None, font_path=None, frame_fn=extract_frame, thumb_fn=make_thumbnail)
+def rotate(db_path, video_id, youtube_id, service, views_now, now=None, rotate_hours=ROTATE_HOURS, set_fn=yt.set_thumbnail)
+def report(db_path, video_id, min_hours=MIN_HOURS)
+def apply_winner(db_path, video_id, youtube_id, service, set_fn=yt.set_thumbnail)
+
+## app/services/thumbnail.py
+class ThumbnailError
+def extract_frame(video_path, at_seconds: float, out_path, runner=subprocess.run)
+def load_font(font_path, size: int)
+def wrap_text(text: str, font, max_width: float)
+def fit_text(text: str, font_path, max_width: int, max_height: int, start_size: int=170, min_size: int=56, step: int=6)
+def make_thumbnail(frame_path, text: str, out_path, font_path=None, size=(1080, 1920))
+
+## app/services/thumbnail_ass.py
+def pick_font_size(text: str)
+def build_thumbnail_ass(text: str, font: str, width: int=1080, height: int=1920)
+def render_complex_thumbnail(frame_path, text: str, out_path, fonts_dir, size=(1080, 1920), runner=subprocess.run)
+
+## app/services/token_crypto.py
+class TokenKeyError
+def generate_key()
+def get_key()
+def encrypt_text(text: str, key)
+def decrypt_text(raw: str, key)
+def is_encrypted(raw: str)
+def save_token(path, text: str, key=None)
+def encrypted_info(path, key=None)
+
+## app/services/trends.py
+class TrendItem
+def region_for_language(language: str)
+def niche_category(niche: str)
+def fetch_trending(service, region: str='US', category_id: str | None=None, max_results: int=25)
+def fetch_with_fallback(service, region: str, category_id: str | None, max_results: int=25)
+def any_connected_channel(tokens_dir=None)
+def trend_titles(niche: str, language: str='English', limit: int=12, service=None, tokens_dir=None, region: str | None=None)
+
+## app/services/tts.py
+class TTSError
+class WordTiming
+class SceneAudio
+class Voiceover
+    def words(self)
+def ticks_to_seconds(ticks: int)
+def shift_words(words: list[WordTiming], offset: float)
+def fallback_word_timings(text: str, duration: float)
+def pick_voice(language: str, voice: str | None=None)
+def edge_synthesize(text: str, voice: str, rate: str, path: Path)
+def audio_duration(path: Path)
+def concat_audio(paths: list[Path], out_path: Path)
+def silence_trim(words: list[WordTiming], duration: float)
+def trim_audio(path, start: float, length: float)
+def clean_tts_text(text: str)
+def generate_voiceover(board: Storyboard, out_dir, voice: str | None=None, rate: str='+0%', synth=edge_synthesize, duration_fn=audio_duration, concat_fn=concat_audio, trim_fn=trim_audio, max_attempts: int=6, sleep=time.sleep)
+def apply_durations(board: Storyboard, voiceover: Voiceover)
+
+## app/services/usage.py
+def gemini_days(db_path, days=7, today=None)
+def uploads_today(db_path, today=None)
+def usage_summary(db_path, today=None)
+
+## app/services/variations.py
+def clean_languages(languages)
+def create_variation_jobs(db_path, channel_id: int, topic: str, languages)
+def process_variation(db_path, runner, channel, video_id: int, topic: str, language: str, lock=JOB_LOCK)
+
+## app/services/veo_clip.py
+class VeoError
+def parse_scenes(text)
+def build_prompt(scene, title: str)
+def generate_video(prompt, out_path, aspect_ratio, client=None, model=None, sleep=time.sleep, now=time.monotonic)
+def make_scene_clip_fn(cache_dir, client=None, scenes=None, max_clips=None, max_usd=None, usd_per_second=None, width=None, height=None, video_fn=generate_video, log=print)
+
+## app/services/video_editor.py
+class VideoError
+def run_ffmpeg(args, cwd=None)
+def effective_transition(durations: list[float], transition: float)
+def detect_leading_black(path, runner=subprocess.run)
+def segment_args(clip_path, duration: float, out_path, width: int, height: int, fps: int, crf: int, start: float=0.0)
+def build_filter_complex(durations: list[float], transition: float=0.3, transitions=TRANSITIONS, music: bool=False, music_volume: float=0.12, fonts: bool=False, duck: bool=False, sfx_starts: list[float] | None=None, sfx_index: int | None=None, sfx_volume: float=0.35, logo_index: int | None=None, logo_opts: dict | None=None, video_width: int=1080)
+def pick_music(music_dir, rng=random)
+def prepare_fonts(fonts_dir, work_dir)
+def render_video(board: Storyboard, clips: list[SceneClip], voiceover: Voiceover, out_dir, music_dir=None, fonts_dir=None, transition: float=0.3, music_volume: float | None=None, duck: bool=True, sfx: bool=True, branding=None, width: int | None=None, height: int | None=None, fps: int | None=None, crf: int=21, runner=run_ffmpeg, rng=random, black_fn=detect_leading_black)
+def probe_video(path)
+
+## app/services/youtube.py
+class YouTubeError
+class YouTubeAuthError
+class YouTubeQuotaError
+def token_path(channel_id, tokens_dir=None)
+def is_connected(channel_id, tokens_dir=None)
+def authorize(channel_id, client_secret=None, tokens_dir=None, flow_factory=InstalledAppFlow.from_client_secrets_file)
+def load_credentials(channel_id, tokens_dir=None, credentials_cls=Credentials, request_factory=Request)
+def build_service(creds)
+def clean_title(title: str)
+def clean_description(text: str)
+def build_body(title, description, tags, privacy, publish_at, category_id='22', made_for_kids=False, contains_synthetic=False)
+def upload_video(service, video_path, title, description, tags=(), privacy='private', publish_at=None, category_id='22', made_for_kids=False, contains_synthetic=False, media_cls=MediaFileUpload, sleep=time.sleep, max_retries=5, progress=None)
+def set_thumbnail(service, video_id: str, thumbnail_path, media_cls=MediaFileUpload)
+def upload_to_youtube(channel_id, video_path, title, description, tags=(), thumbnail_path=None, privacy='private', publish_at=None, tokens_dir=None, progress=None, load_fn=load_credentials, build_fn=build_service, upload_fn=upload_video, thumb_fn=set_thumbnail, category_id=None, contains_synthetic=False)
+
+## app/services/youtube_stats.py
+def token_scopes(channel_id, tokens_dir=None)
+def fetch_stats(service, youtube_ids, batch_size: int=50)
+def refresh_stats(db_path, service_factory=_default_service, tokens_dir=None)
+
+## app/services/youtube_web.py
+def redirect_uri()
+def default_factory(secret, scopes, redirect, code_verifier)
+def start(channel_id, user_id=None, path=PENDING, secret=None, redirect=None, factory=default_factory, clock=time.time)
+def finish(code, state, path=PENDING, tokens_dir=None, secret=None, redirect=None, factory=default_factory, clock=time.time, key=None)
+
+## dashboard/__init__.py
+
+## dashboard/api_client.py
+class ApiError
+class ApiClient
+    def health(self)
+    def gemini_status(self, force: bool=False)
+    def set_gemini_key(self, key: str)
+    def stats(self)
+    def channels(self)
+    def create_channel(self, name: str, niche: str='', language: str='English', voice=None)
+    def delete_channel(self, channel_id: int)
+    def branding(self, channel_id: int)
+    def set_branding(self, channel_id: int, data: dict)
+    def videos(self, status=None, channel_id=None, limit: int=50)
+    def video(self, video_id: int)
+    def storyboard(self, video_id: int)
+    def redo(self, video_id: int, edits=())
+    def generate(self, topic=None, channel_id=None, niche=None, language=None, seconds: int=40, voice=None)
+    def approve(self, video_id: int)
+    def reject(self, video_id: int)
+    def video_url(self, video_id: int)
+    def delete_video(self, video_id: int, force: bool=False)
+    def download_url(self, video_id: int)
+    def chat(self, message: str, history=())
+    def thumbnail_bytes(self, video_id: int)
+    def publish(self, video_id: int)
+    def schedule(self, video_id: int, when: str)
+    def unschedule(self, video_id: int)
+    def retry_publish(self, video_id: int)
+    def publishing_info(self)
+    def youtube_channels(self)
+    def production(self)
+    def set_schedule(self, channel_id: int, daily_videos: int, produce_at: str, video_seconds: int=40)
+    def refresh_analytics(self)
+    def analytics(self)
+    def insights(self)
+    def create_variations(self, channel_id: int, topic: str, languages: list)
+
+## dashboard/auth_ui.py
+def auth_required()
+def get_session()
+def fresh_session(auth)
+def client_for_session(api_url)
+def gate()
+def render_login(auth)
+def logout()
+def sidebar_user()
+def page_profile(client)
+
+## dashboard/charts.py
+def daily_counts(videos, days: int, today=None)
+def status_counts(videos)
+def kind_counts(videos)
+def render_charts(videos)
+
+## dashboard/chat_page.py
+def history_for_api(msgs)
+def make_label(s)
+def page_chat(client)
+
+## dashboard/create_page.py
+def validate(kind, topic, niche, has_channel=False)
+def duration_choices(kind)
+def resolve_duration(kind, label, custom=None)
+def estimate(kind, seconds, minutes)
+def pretty(kind, seconds, minutes)
+def submit(client, kind, topic, channel_id, language, seconds, minutes, niche='')
+def page_create(client)
+
+## dashboard/helpers.py
+def status_label(status: str)
+def format_duration(seconds)
+def is_active(video: dict)
+def can_approve(status: str)
+def can_reject(status: str)
+def can_publish(status: str)
+def can_retry_publish(status: str)
+def schedule_text(video: dict)
+def youtube_link(video: dict)
+def combine_when(day: date, at: time)
+def video_label(video: dict)
+def video_rows(videos: list[dict], channel_names: dict)
+def channel_options(channels: list[dict])
+def quality_summary(quality)
+def description_text(seo: dict)
+
+## dashboard/home_page.py
+def page_home(client)
+
+## dashboard/key_panel.py
+def show_key_panel(client=None)
+
+## dashboard/library_page.py
+def page_library(client)
+
+## dashboard/long_page.py
+def call(client, method, path, **kw)
+def page_long(client)
+
+## dashboard/multi_panel.py
+def lines_to_points(text)
+def points_to_lines(points)
+def ensure_durations(topics, minutes, durations)
+def make_plan(main, topics, minutes, durations)
+def problem(main, topics, minutes, durations)
+def plan_changed(state, topics, durations)
+def sync_state(state, main, topics, minutes, durations, language)
+def apply_outline_edits(state, title, hook, summaries, points_texts)
+def render_multi(client, channels)
+
+## dashboard/ops_helpers.py
+def format_count(n)
+def engagement_text(rate)
+def schedule_summary(channel: dict)
+def analytics_rows(videos: list[dict])
+def refresh_message(summary: dict)
+
+## dashboard/settings_page.py
+def page_settings(client)
+
+## dashboard/shayari_page.py
+def is_shayari(video)
+def shayari_videos(videos)
+def video_label(v)
+def render(client)
+
+## dashboard/shayari_panel.py
+def enabled()
+def build_rights(kind, poet='', confirmed_original=False, death_year=None, source='', license_note='', is_translation=False, translator='')
+def render_shayari(client, channels)
+
+## dashboard/shorts_page.py
+def page_shorts(client)
+
+## dashboard/skin.py
+def css_for(page=None)
+def inject_skin(page=None)
+
+## dashboard/streamlit_app.py
+def get_client()
+def flash(kind: str, text: str)
+def show_flash()
+def act(call, video_id: int, message: str)
+def branding_form(client: ApiClient, channel: dict)
+def page_channels(client: ApiClient)
+def page_generate(client: ApiClient)
+def live_progress(client: ApiClient)
+def publish_panel(client: ApiClient, video: dict)
+def show_fact_check(fc)
+def start_redo(client: ApiClient, video_id: int, edits: list)
+def redo_panel(client: ApiClient, video: dict)
+def video_detail(client: ApiClient, video_id: int)
+def page_videos(client: ApiClient)
+def page_production(client: ApiClient)
+def page_analytics(client: ApiClient)
+def page_variations(client: ApiClient)
+def main()
+
+## dashboard/theme.py
+def header_html(now=datetime.now)
+def brand_html()
+def inject_theme(show_header: bool=True)
+
+## dashboard/thumb_page.py
+def page_thumbnails(client)
+
+## dashboard/ui.py
+def nav_label(page: str)
+def badge_html(status: str)
+def dashboard_numbers(stats: dict, channels: list)
+def goto(page: str)
+
+## dashboard/usage_page.py
+def usage_section(client)
+def page_usage(client)
+
+## dashboard/video_actions.py
+def video_actions(client, video, key='act', state_key='vid_pick')
+
+## dashboard/videos_page.py
+def kind_of(v)
+def can_delete(status)
+def remove_video(client, v)
+def delete_control(client, v, key)
+def grid_page(client, d)
+def detail_page(client, d, vid)
+def render(client, deps)
+
+## dashboard/voice_page.py
+def page_voiceover(client)
+
+## dashboard/yt_connect.py
+def result_message(value)
+def show_result()
+def panel(client, channel)

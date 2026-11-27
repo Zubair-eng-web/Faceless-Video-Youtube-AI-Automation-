@@ -1,0 +1,1163 @@
+﻿# AUDIT REPORT - 2026-11-26 23:20
+Root: E:\YouTube_AI_Automation
+
+## 1. Top-level items
+- .pytest_cache
+- .streamlit
+- app
+- assets
+- backups_local
+- dashboard
+- data
+- docs
+- frontend
+- logs
+- output
+- samples
+- scripts
+- tests
+- _backup_task25
+- _backup_task27
+- _backup_task33
+- .dockerignore
+- .env
+- .env.example
+- .gitignore
+- a.png
+- check_env.py
+- check_state.txt
+- check_state2.txt
+- check_state3.txt
+- check_state4.txt
+- check_state5.txt
+- check_state6.txt
+- check_state7.txt
+- client_secret.json
+- context_dump.txt
+- ctx1.txt
+- ctx2.txt
+- ctx3.txt
+- ctx4.txt
+- ctx5.txt
+- docker-compose.yml
+- Dockerfile
+- poem.txt
+- project_code.zip
+- pytest.ini
+- README.md
+- README.md.bak_116
+- readme1.md
+- requirements.txt
+- send_me.txt
+- send_me2.txt
+- send_me3.txt
+- shayari_context3.txt
+- sigs.txt
+- tts_test.mp3
+- _setkey.py
+
+## 2. File counts by extension
+- .json: 537
+- .py: 523
+- .mp4: 494
+- .png: 187
+- .fbx: 180
+- .bin: 154
+- .gltf: 154
+- .obj: 94
+- .mtl: 94
+- .txt: 36
+- .jsx: 25
+- .md: 22
+- .bak: 21
+- .db: 9
+- .ps1: 6
+
+## 3. Python modules (max 300)
+- check_env.py
+- _setkey.py
+- app\pipeline.py
+- app\__init__.py
+- app\agents\insights_agent.py
+- app\agents\research_agent.py
+- app\agents\script_agent.py
+- app\agents\seo_agent.py
+- app\agents\__init__.py
+- app\api\asset_routes.py
+- app\api\auth.py
+- app\api\chat_routes.py
+- app\api\documentary_routes.py
+- app\api\isolation.py
+- app\api\job_routes.py
+- app\api\library_routes.py
+- app\api\limits.py
+- app\api\long_routes.py
+- app\api\main.py
+- app\api\multi_routes.py
+- app\api\news_routes.py
+- app\api\notification_routes.py
+- app\api\originality_routes.py
+- app\api\production_routes.py
+- app\api\project_routes.py
+- app\api\publish_routes.py
+- app\api\repurpose_routes.py
+- app\api\runner.py
+- app\api\scene_routes.py
+- app\api\schemas.py
+- app\api\settings_routes.py
+- app\api\shayari_routes.py
+- app\api\social_routes.py
+- app\api\story_routes.py
+- app\api\system_routes.py
+- app\api\usage_routes.py
+- app\api\variation_routes.py
+- app\api\video_routes.py
+- app\api\youtube_oauth_routes.py
+- app\api\__init__.py
+- app\core\analytics.py
+- app\core\config.py
+- app\core\context.py
+- app\core\db.py
+- app\core\db_limits.py
+- app\core\db_production.py
+- app\core\db_publish.py
+- app\core\db_series.py
+- app\core\db_users.py
+- app\core\models.py
+- app\core\storyboard.py
+- app\core\__init__.py
+- app\services\ai_image.py
+- app\services\api_key.py
+- app\services\app_settings.py
+- app\services\asset_dupes.py
+- app\services\asset_index.py
+- app\services\audio_mix.py
+- app\services\background.py
+- app\services\branding.py
+- app\services\captions.py
+- app\services\captions_source.py
+- app\services\captions_srt.py
+- app\services\chat_assistant.py
+- app\services\comment_drafts.py
+- app\services\compliance.py
+- app\services\documentary.py
+- app\services\fact_check.py
+- app\services\fonts.py
+- app\services\gemini_client.py
+- app\services\jobcontrol.py
+- app\services\legal_docs.py
+- app\services\long_clips.py
+- app\services\long_factcheck.py
+- app\services\long_narration.py
+- app\services\long_package.py
+- app\services\long_pipeline.py
+- app\services\long_quality.py
+- app\services\long_render.py
+- app\services\long_research.py
+- app\services\long_script.py
+- app\services\long_validation.py
+- app\services\long_visuals.py
+- app\services\maintenance.py
+- app\services\multitopic.py
+- app\services\multitopic_ai.py
+- app\services\multitopic_gen.py
+- app\services\multitopic_state.py
+- app\services\music.py
+- app\services\news_core.py
+- app\services\news_gen.py
+- app\services\news_pipeline.py
+- app\services\news_render.py
+- app\services\news_voice.py
+- app\services\notifications.py
+- app\services\notify.py
+- app\services\oauth_google.py
+- app\services\originality.py
+- app\services\pexels.py
+- app\services\pixabay.py
+- app\services\production.py
+- app\services\projects.py
+- app\services\publisher.py
+- app\services\quality.py
+- app\services\redo.py
+- app\services\repurpose.py
+- app\services\scene_edit.py
+- app\services\scene_render.py
+- app\services\scheduler.py
+- app\services\sfx.py
+- app\services\shayari_audiofp.py
+- app\services\shayari_captions.py
+- app\services\shayari_checklist.py
+- app\services\shayari_core.py
+- app\services\shayari_draft.py
+- app\services\shayari_emotion.py
+- app\services\shayari_grounded.py
+- app\services\shayari_ledger.py
+- app\services\shayari_music.py
+- app\services\shayari_pipeline.py
+- app\services\shayari_pronounce.py
+- app\services\shayari_scenes.py
+- app\services\shayari_seo.py
+- app\services\shayari_similarity.py
+- app\services\shayari_sindhi.py
+- app\services\shayari_sindhi_letters.py
+- app\services\shayari_text.py
+- app\services\shayari_voice.py
+- app\services\short_clips.py
+- app\services\social_presets.py
+- app\services\stock.py
+- app\services\story_data.py
+- app\services\story_pipeline.py
+- app\services\supabase_auth.py
+- app\services\thumbnail.py
+- app\services\thumbnail_ass.py
+- app\services\thumb_ab.py
+- app\services\token_crypto.py
+- app\services\trends.py
+- app\services\tts.py
+- app\services\usage.py
+- app\services\variations.py
+- app\services\veo_clip.py
+- app\services\video_editor.py
+- app\services\voice_library.py
+- app\services\youtube.py
+- app\services\youtube_stats.py
+- app\services\youtube_web.py
+- app\services\__init__.py
+- backups_local\create_page.before_multi.py
+- backups_local\main.backup.py
+- backups_local\main.before_multi.py
+- backups_local\test_dashboard_publish.backup.py
+- backups_local\archive_20261125\dashboard\create_page.backup.py
+- backups_local\archive_20261125\dashboard\streamlit_app.backup.py
+- backups_local\step115k\shayari_routes.py
+- dashboard\api_client.py
+- dashboard\auth_ui.py
+- dashboard\charts.py
+- dashboard\chat_page.py
+- dashboard\create_page.py
+- dashboard\documentary_panel.py
+- dashboard\helpers.py
+- dashboard\home_page.py
+- dashboard\key_panel.py
+- dashboard\library_page.py
+- dashboard\long_page.py
+- dashboard\multi_panel.py
+- dashboard\news_panel.py
+- dashboard\ops_helpers.py
+- dashboard\projects_page.py
+- dashboard\settings_page.py
+- dashboard\shayari_draft_panel.py
+- dashboard\shayari_page.py
+- dashboard\shayari_panel.py
+- dashboard\shorts_page.py
+- dashboard\skin.py
+- dashboard\story_panel.py
+- dashboard\streamlit_app.py
+- dashboard\theme.py
+- dashboard\theme_light.py
+- dashboard\thumb_page.py
+- dashboard\ui.py
+- dashboard\usage_page.py
+- dashboard\videos_page.py
+- dashboard\video_actions.py
+- dashboard\voice_library_panel.py
+- dashboard\voice_page.py
+- dashboard\yt_connect.py
+- dashboard\__init__.py
+- scripts\accept_documentary.py
+- scripts\accept_news.py
+- scripts\accept_shayari.py
+- scripts\asset_index.py
+- scripts\audit_project.py
+- scripts\bundle_code.py
+- scripts\channels_report.py
+- scripts\check_fonts.py
+- scripts\check_progress.py
+- scripts\check_shayari_grounded.py
+- scripts\check_sindhi_voice.py
+- scripts\check_supabase.py
+- scripts\check_wav.py
+- scripts\comment_drafts.py
+- scripts\compare_runs.py
+- scripts\compliance_check.py
+- scripts\connect_youtube.py
+- scripts\content_audit.py
+- scripts\diagnose_production.py
+- scripts\diagnose_run.py
+- scripts\encrypt_tokens.py
+- scripts\failed_report.py
+- scripts\fix_pipeline_test.py
+- scripts\fix_run_service.py
+- scripts\fix_split_test.py
+- scripts\import_long_run.py
+- scripts\inspect_wav.py
+- scripts\last_errors.py
+- scripts\legal_docs.py
+- scripts\maintenance.py
+- scripts\make_video.py
+- scripts\originality_check.py
+- scripts\patch_60b.py
+- scripts\patch_62a.py
+- scripts\patch_62b.py
+- scripts\patch_63.py
+- scripts\patch_63b.py
+- scripts\patch_api_key_step22.py
+- scripts\patch_audio_step15.py
+- scripts\patch_branding_step17.py
+- scripts\patch_branding_step17b.py
+- scripts\patch_dashboard_step16.py
+- scripts\patch_factcheck_step16.py
+- scripts\patch_icon_fix.py
+- scripts\patch_key_ui.py
+- scripts\patch_redo_step19.py
+- scripts\patch_test.py
+- scripts\patch_theme_pro.py
+- scripts\patch_theme_step21.py
+- scripts\patch_trends_step18.py
+- scripts\patch_try_video.py
+- scripts\patch_try_video2.py
+- scripts\patch_video_size.py
+- scripts\preflight.py
+- scripts\preflight_public.py
+- scripts\pronounce_test.py
+- scripts\public_readiness.py
+- scripts\readme_final.py
+- scripts\readme_tool.py
+- scripts\readme_update.py
+- scripts\run_long_acceptance.py
+- scripts\run_production_once.py
+- scripts\scene_edit.py
+- scripts\set_branding.py
+- scripts\set_schedule_now.py
+- scripts\set_schedule_one.py
+- scripts\shayari_draft.py
+- scripts\shayari_music_preview.py
+- scripts\sindhi_units.py
+- scripts\sort_steps_log.py
+- scripts\status.py
+- scripts\thumb_ab.py
+- scripts\try_ai_image.py
+- scripts\try_analytics.py
+- scripts\try_audio_graph.py
+- scripts\try_branding.py
+- scripts\try_clips.py
+- scripts\try_factcheck.py
+- scripts\try_finish.py
+- scripts\try_gemini_tts.py
+- scripts\try_long_clips.py
+- scripts\try_long_factcheck.py
+- scripts\try_long_package.py
+- scripts\try_long_quality.py
+- scripts\try_long_render.py
+- scripts\try_long_script.py
+- scripts\try_long_voice.py
+- scripts\try_multilingual.py
+- scripts\try_news_core.py
+- scripts\try_notify.py
+- scripts\try_pexels.py
+- scripts\try_script.py
+- scripts\try_shayari.py
+- scripts\try_sindhi_style.py
+- scripts\try_trends.py
+- scripts\try_upload.py
+- scripts\try_veo.py
+- scripts\try_video.py
+- scripts\try_voice.py
+- scripts\try_voice_library.py
+- scripts\tts_check.py
+- scripts\tts_check2.py
+- scripts\tts_check3.py
+- scripts\tts_check4.py
+- scripts\tts_check5.py
+- scripts\upload_captions.py
+- scripts\usage_report.py
+- scripts\__init__.py
+- scripts\archive\fix_readme_step14.py
+- scripts\archive\readme_step15.py
+
+## 4. FastAPI routes
+- :32 @app.get("/assets")
+- :41 @app.get("/assets/duplicates")
+- :45 @app.get("/assets/file")
+- :134 @app.get("/auth/me")
+- :22 @app.post("/chat")
+- :65 @app.get("/documentary/templates")
+- :69 @app.post("/documentary/generate", status_code=202)
+- :97 @app.get("/videos/{video_id}/documentary")
+- :106 @app.post("/videos/{video_id}/documentary/resume", status_code=202)
+- :10 @app.get("/jobs/status")
+- :14 @app.post("/jobs/{video_id}/cancel")
+- :30 @app.post("/jobs/cleanup")
+- :54 @app.get("/library/voices")
+- :58 @app.get("/library/profiles")
+- :62 @app.post("/library/profiles", status_code=201)
+- :67 @app.get("/library/profiles/{profile_id}")
+- :71 @app.put("/library/profiles/{profile_id}")
+- :75 @app.delete("/library/profiles/{profile_id}")
+- :80 @app.get("/library/profiles/{profile_id}/resolve")
+- :84 @app.get("/library/pronunciations")
+- :88 @app.post("/library/pronunciations", status_code=201)
+- :92 @app.post("/library/pronunciations/apply")
+- :96 @app.delete("/library/pronunciations/{rule_id}")
+- :101 @app.get("/library/assets")
+- :105 @app.delete("/library/assets/{asset_id}")
+- :32 @app.get("/limits/me")
+- :42 @app.put("/limits/{user_id}")
+- :94 @app.post("/long/generate", status_code=202)
+- :124 @app.get("/long")
+- :134 @app.get("/videos/{video_id}/long")
+- :143 @app.post("/videos/{video_id}/long/resume", status_code=202)
+- :154 @app.post("/videos/{video_id}/long/approve")
+- :168 @app.get("/series")
+- :172 @app.post("/series", status_code=201)
+- :114 @app.get("/settings/gemini")
+- :118 @app.post("/settings/gemini")
+- :125 @app.get("/health")
+- :129 @app.get("/stats")
+- :134 @app.post("/channels", status_code=201)
+- :144 @app.get("/channels")
+- :148 @app.get("/channels/{channel_id}")
+- :155 @app.get("/channels/{channel_id}/branding")
+- :162 @app.put("/channels/{channel_id}/branding")
+- :179 @app.get("/videos/{video_id}/storyboard")
+- :187 @app.post("/videos/{video_id}/redo", status_code=202)
+- :202 @app.delete("/channels/{channel_id}")
+- :209 @app.post("/generate", status_code=202)
+- :231 @app.get("/videos")
+- :236 @app.get("/videos/{video_id}")
+- :240 @app.post("/videos/{video_id}/approve")
+- :244 @app.post("/videos/{video_id}/reject")
+- :248 @app.get("/videos/{video_id}/file")
+- :255 @app.get("/videos/{video_id}/thumbnail")
+- :103 @app.post("/multi/suggest")
+- :109 @app.post("/multi/plan")
+- :121 @app.post("/multi/outline")
+- :133 @app.post("/multi/edit")
+- :165 @app.post("/multi/start", status_code=202)
+- :197 @app.get("/videos/{video_id}/multi")
+- :205 @app.post("/videos/{video_id}/multi/resume", status_code=202)
+- :72 @app.post("/news/script")
+- :86 @app.post("/news/start", status_code=202)
+- :112 @app.get("/videos/{video_id}/news")
+- :121 @app.post("/videos/{video_id}/news/resume", status_code=202)
+- :8 @app.get("/notifications")
+- :13 @app.get("/notifications/unread-count")
+- :18 @app.post("/notifications/read-all")
+- :22 @app.post("/notifications/clear-read")
+- :26 @app.post("/notifications/{nid}/read")
+- :10 @app.post("/videos/{video_id}/originality")
+- :22 @app.get("/videos/{video_id}/originality")
+- :22 @app.put("/channels/{channel_id}/schedule")
+- :33 @app.get("/production")
+- :47 @app.post("/analytics/refresh")
+- :51 @app.get("/analytics")
+- :59 @app.post("/analytics/insights")
+- :33 @app.get("/projects")
+- :37 @app.post("/projects/drafts")
+- :42 @app.delete("/projects/drafts/{draft_id}")
+- :47 @app.post("/projects/{ref}/rename")
+- :51 @app.post("/projects/{ref}/duplicate")
+- :28 @app.post("/videos/{video_id}/publish", status_code=202)
+- :34 @app.post("/videos/{video_id}/schedule")
+- :38 @app.post("/videos/{video_id}/unschedule")
+- :42 @app.post("/videos/{video_id}/retry-publish")
+- :46 @app.get("/youtube/channels")
+- :53 @app.get("/publishing")
+- :28 @app.get("/videos/{video_id}/repurpose")
+- :39 @app.post("/videos/{video_id}/repurpose", status_code=201)
+- :49 @app.get("/videos/{video_id}/repurpose/file/{name}")
+- :106 @app.get("/videos/{video_id}/scenes")
+- :110 @app.post("/videos/{video_id}/scenes/move")
+- :114 @app.post("/videos/{video_id}/scenes/duplicate")
+- :118 @app.post("/videos/{video_id}/scenes/delete")
+- :122 @app.post("/videos/{video_id}/scenes/swap")
+- :126 @app.post("/videos/{video_id}/scenes/settings")
+- :136 @app.post("/videos/{video_id}/scenes/replace-clip")
+- :164 @app.post("/videos/{video_id}/scenes/render")
+- :10 @app.get("/settings/app")
+- :14 @app.post("/settings/app")
+- :115 @app.get("/shayari/videos")
+- :125 @app.post("/shayari/analyze")
+- :132 @app.post("/shayari/generate", status_code=202)
+- :149 @app.get("/shayari/{video_id}/checklist")
+- :158 @app.post("/shayari/{video_id}/checklist/{key}")
+- :171 @app.post("/shayari/draft")
+- :184 @app.post("/shayari/rhyme")
+- :192 @app.post("/shayari/drafts")
+- :207 @app.get("/shayari/drafts")
+- :213 @app.get("/shayari/drafts/{name}")
+- :224 @app.post("/shayari/pronounce")
+- :233 @app.post("/shayari/pronounce/audio")
+- :247 @app.post("/shayari/pronounce/rule")
+- :16 @app.get("/social/presets")
+- :20 @app.post("/social/validate")
+- :86 @app.post("/story/analyze")
+- :98 @app.post("/story/generate", status_code=202)
+- :142 @app.get("/videos/{video_id}/story")
+- :152 @app.post("/videos/{video_id}/story/resume", status_code=202)
+- :38 @app.get("/system/health")
+- :8 @app.get("/usage")
+- :21 @app.post("/channels/{channel_id}/variations", status_code=202)
+- :39 @app.delete("/videos/{video_id}")
+- :53 @app.get("/videos/{video_id}/download")
+- :18 @app.post("/channels/{channel_id}/youtube/connect")
+- :27 @app.get("/channels/{channel_id}/youtube/status")
+- :32 @app.get("/youtube/oauth/callback")
+- :110 @app.get("/settings/gemini")
+- :114 @app.post("/settings/gemini")
+- :121 @app.get("/health")
+- :125 @app.get("/stats")
+- :130 @app.post("/channels", status_code=201)
+- :140 @app.get("/channels")
+- :144 @app.get("/channels/{channel_id}")
+- :151 @app.get("/channels/{channel_id}/branding")
+- :158 @app.put("/channels/{channel_id}/branding")
+- :175 @app.get("/videos/{video_id}/storyboard")
+- :183 @app.post("/videos/{video_id}/redo", status_code=202)
+- :198 @app.delete("/channels/{channel_id}")
+- :205 @app.post("/generate", status_code=202)
+- :227 @app.get("/videos")
+- :232 @app.get("/videos/{video_id}")
+- :236 @app.post("/videos/{video_id}/approve")
+- :240 @app.post("/videos/{video_id}/reject")
+- :244 @app.get("/videos/{video_id}/file")
+- :251 @app.get("/videos/{video_id}/thumbnail")
+- :110 @app.get("/settings/gemini")
+- :114 @app.post("/settings/gemini")
+- :121 @app.get("/health")
+- :125 @app.get("/stats")
+- :130 @app.post("/channels", status_code=201)
+- :140 @app.get("/channels")
+- :144 @app.get("/channels/{channel_id}")
+- :151 @app.get("/channels/{channel_id}/branding")
+- :158 @app.put("/channels/{channel_id}/branding")
+- :175 @app.get("/videos/{video_id}/storyboard")
+- :183 @app.post("/videos/{video_id}/redo", status_code=202)
+- :198 @app.delete("/channels/{channel_id}")
+- :205 @app.post("/generate", status_code=202)
+- :227 @app.get("/videos")
+- :232 @app.get("/videos/{video_id}")
+- :236 @app.post("/videos/{video_id}/approve")
+- :240 @app.post("/videos/{video_id}/reject")
+- :244 @app.get("/videos/{video_id}/file")
+- :251 @app.get("/videos/{video_id}/thumbnail")
+- :115 @app.get("/shayari/videos")
+- :125 @app.post("/shayari/analyze")
+- :132 @app.post("/shayari/generate", status_code=202)
+- :149 @app.get("/shayari/{video_id}/checklist")
+- :158 @app.post("/shayari/{video_id}/checklist/{key}")
+- :171 @app.post("/shayari/draft")
+- :184 @app.post("/shayari/rhyme")
+- :192 @app.post("/shayari/drafts")
+- :207 @app.get("/shayari/drafts")
+- :213 @app.get("/shayari/drafts/{name}")
+- :224 @app.post("/shayari/pronounce")
+- :233 @app.post("/shayari/pronounce/audio")
+- :247 @app.post("/shayari/pronounce/rule")
+- :36 ('    @app.get("/health")\n',
+- :37 '    @app.get("/settings/gemini")\n'
+- :40 '    @app.post("/settings/gemini")\n'
+- :46 '    @app.get("/health")\n'),
+- :180 ('    @app.delete("/channels/{channel_id}")\n',
+- :181 '    @app.get("/channels/{channel_id}/branding")\n'
+- :187 '    @app.put("/channels/{channel_id}/branding")\n'
+- :192 '    @app.delete("/channels/{channel_id}")\n'),
+- :56 @app.get("/videos/{video_id}/storyboard")
+- :64 @app.post("/videos/{video_id}/redo", status_code=202)
+- :93 ('    @app.delete("/channels/{channel_id}")\n', BLOCK + '    @app.delete("/channels/{channel_id}")\n'),
+- :32 @app.get("/settings/app")
+- :36 @app.get("/videos/{vid}")
+- :40 @app.get("/channels/{cid}")
+- :98 @app.get("/health")
+- :94 @app.post("/generate")
+- :57 (api / "main.py").write_text('@app.get("/health")\n@app.post("/generate")\n@app.get("/health")\n', encoding="utf-8")
+
+## 5. Streamlit files
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+## 6. React (package.json + src)
+- frontend\package.json
+- frontend\src\api.js
+- frontend\src\App.jsx
+- frontend\src\main.jsx
+- frontend\src\ui.jsx
+- frontend\src\pages\Analytics.jsx
+- frontend\src\pages\Approvals.jsx
+- frontend\src\pages\Assets.jsx
+- frontend\src\pages\Calendar.jsx
+- frontend\src\pages\Channels.jsx
+- frontend\src\pages\Cost.jsx
+- frontend\src\pages\Create.jsx
+- frontend\src\pages\Dashboard.jsx
+- frontend\src\pages\Documentary.jsx
+- frontend\src\pages\GeminiKey.jsx
+- frontend\src\pages\Health.jsx
+- frontend\src\pages\Long.jsx
+- frontend\src\pages\Multi.jsx
+- frontend\src\pages\News.jsx
+- frontend\src\pages\Notifications.jsx
+- frontend\src\pages\Production.jsx
+- frontend\src\pages\Repurpose.jsx
+- frontend\src\pages\SceneEdit.jsx
+- frontend\src\pages\Settings.jsx
+- frontend\src\pages\Shayari.jsx
+- frontend\src\pages\Videos.jsx
+
+## 7. Database
+- file: data\app.db (304 KB)
+- file: data\app_before_63.db (88 KB)
+- file: data\backups\app_20261117_021124.db (88 KB)
+- file: data\backups\app_20261118_020008.db (88 KB)
+- file: data\backups\app_20261119_020003.db (88 KB)
+- file: data\backups\app_20261120_020015.db (100 KB)
+- file: data\backups\app_20261123_024729.db (160 KB)
+- file: data\backups\app_20261126_020002.db (280 KB)
+- file: data\backups\app_before_task59_20261116_105953.db (88 KB)
+- :28 class PipelineResult(BaseModel):
+- :15 class Insights(BaseModel):
+- :22 class SEODraft(BaseModel):
+- :30 class SEOPack(BaseModel):
+- :9 class Turn(BaseModel):
+- :14 class ChatBody(BaseModel):
+- :17 class DocumentaryRequest(BaseModel):
+- :8 class ProfileBody(BaseModel):
+- :18 class ProfilePatch(BaseModel):
+- :27 class PronunciationBody(BaseModel):
+- :34 class ApplyBody(BaseModel):
+- :14 class LimitsIn(BaseModel):
+- :17 class LongRequest(BaseModel):
+- :26 class SeriesCreate(BaseModel):
+- :21 class SuggestReq(BaseModel):
+- :28 class PlanReq(BaseModel):
+- :36 class OutlineReq(BaseModel):
+- :41 class EditReq(BaseModel):
+- :51 class StartReq(BaseModel):
+- :20 class SourceIn(BaseModel):
+- :26 class ScriptReq(BaseModel):
+- :37 class StartReq(BaseModel):
+- :15 class ScheduleSettings(BaseModel):
+- :9 class DraftBody(BaseModel):
+- :19 class RenameBody(BaseModel):
+- :13 class ScheduleRequest(BaseModel):
+- :12 class CutBody(BaseModel):
+- :23 class MoveBody(BaseModel):
+- :28 class NumberBody(BaseModel):
+- :32 class SwapBody(BaseModel):
+- :37 class ReplaceBody(BaseModel):
+- :5 class ChannelCreate(BaseModel):
+- :12 class GenerateRequest(BaseModel):
+- :23 class ShayariRequest(BaseModel):
+- :36 class TickBody(BaseModel):
+- :40 class DraftRequest(BaseModel):
+- :49 class RhymeRequest(BaseModel):
+- :54 class DraftSaveRequest(BaseModel):
+- :59 class PronounceRequest(BaseModel):
+- :64 class RuleRequest(BaseModel):
+- :10 class ValidateRequest(BaseModel):
+- :19 class CharacterIn(BaseModel):
+- :26 class LocationIn(BaseModel):
+- :31 class StoryIn(BaseModel):
+- :11 class VariationRequest(BaseModel):
+- :10 class Settings(BaseSettings):
+- :12 CREATE TABLE channels (
+- :20 CREATE TABLE videos (
+- :60 CREATE TABLE series (
+- :75 CREATE TABLE users (
+- :90 CREATE TABLE channels_new (
+- :111 CREATE TABLE user_limits (
+- :117 CREATE TABLE gemini_usage (
+- :5 class TopicIdea(BaseModel):
+- :11 class TopicList(BaseModel):
+- :15 class SceneDraft(BaseModel):
+- :21 class ScriptDraft(BaseModel):
+- :27 class Scene(BaseModel):
+- :35 class Storyboard(BaseModel):
+- :17 class KeyBody(BaseModel):
+- :21 class _Ping(BaseModel):
+- :35 class Branding(BaseModel):
+- :21 class Suggestion(BaseModel):
+- :27 class ChatReply(BaseModel):
+- :17 CREATE TABLE IF NOT EXISTS comment_drafts (
+- :36 class ReplyDraft(BaseModel):
+- :11 class ClaimCheck(BaseModel):
+- :19 class FactCheckReport(BaseModel):
+- :99 class FactCheckDraft(BaseModel):
+- :45 class ClipReport(BaseModel):
+- :20 class ChapterFact(BaseModel):
+- :29 class LongFactReport(BaseModel):
+- :24 class NarrationConfig(BaseModel):
+- :119 class SceneMeta(BaseModel):
+- :126 class NarrationReport(BaseModel):
+- :21 class LongSEODraft(BaseModel):
+- :29 class LongPackage(BaseModel):
+- :21 class QAIssue(BaseModel):
+- :29 class QAReport(BaseModel):
+- :23 class ResearchFactDraft(BaseModel):
+- :28 class ChapterResearchDraft(BaseModel):
+- :33 class ResearchDraft(BaseModel):
+- :37 class ResearchFact(BaseModel):
+- :42 class ChapterResearch(BaseModel):
+- :47 class ResearchReport(BaseModel):
+- :49 class LongConfig(BaseModel):
+- :71 class SeriesStyle(BaseModel):
+- :80 class ChapterPlan(BaseModel):
+- :86 class Outline(BaseModel):
+- :92 class ChapterDraft(BaseModel):
+- :96 class ChapterInfo(BaseModel):
+- :103 class LongScript(BaseModel):
+- :12 class Issue(BaseModel):
+- :17 class ValidationReport(BaseModel):
+- :10 class VisualReport(BaseModel):
+- :33 class CreditEntry(BaseModel):
+- :16 class Suggestions(BaseModel):
+- :20 class TopicWeight(BaseModel):
+- :26 class Weights(BaseModel):
+- :30 class OutlineTopic(BaseModel):
+- :36 class MultiOutline(BaseModel):
+- :22 class GenSpeaker(BaseModel):
+- :30 class GenLine(BaseModel):
+- :37 class GenScript(BaseModel):
+- :22 class QualityLite(BaseModel):
+- :9 _SCHEMA = """CREATE TABLE IF NOT EXISTS notifications (
+- :18 class OriginalityDraft(BaseModel):
+- :24 class ClipCandidate(BaseModel):
+- :39 class SceneClip(BaseModel):
+- :9 CREATE TABLE IF NOT EXISTS project_drafts (
+- :15 CREATE TABLE IF NOT EXISTS project_names (
+- :28 class Issue(BaseModel):
+- :34 class QualityReport(BaseModel):
+- :25 class SceneEdit(BaseModel):
+- :31 class RedoRequest(BaseModel):
+- :38 class DraftOut(BaseModel):
+- :57 class UnitDraft(BaseModel):
+- :65 class AnalysisDraft(BaseModel):
+- :19 CREATE TABLE IF NOT EXISTS shayari_ledger (
+- :70 class UnitProsody(BaseModel):
+- :79 class PlanDraft(BaseModel):
+- :14 class Character(BaseModel):
+- :21 class Location(BaseModel):
+- :26 class StoryScene(BaseModel):
+- :34 class StoryChapter(BaseModel):
+- :41 class Story(BaseModel):
+- :24 class SceneVisual(BaseModel):
+- :30 class VisualPlan(BaseModel):
+- :20 CREATE TABLE IF NOT EXISTS thumb_variants (
+- :23 CREATE TABLE IF NOT EXISTS thumb_windows (
+- :26 CREATE TABLE IF NOT EXISTS thumb_ab_state (
+- :34 class TrendItem(BaseModel):
+- :33 class WordTiming(BaseModel):
+- :39 class SceneAudio(BaseModel):
+- :47 class Voiceover(BaseModel):
+- :42 CREATE TABLE IF NOT EXISTS lib_profiles (
+- :55 CREATE TABLE IF NOT EXISTS lib_pronunciations (
+- :64 CREATE TABLE IF NOT EXISTS lib_assets (
+- :23 class ShayariRequest(BaseModel):
+- :36 class TickBody(BaseModel):
+- :40 class DraftRequest(BaseModel):
+- :49 class RhymeRequest(BaseModel):
+- :54 class DraftSaveRequest(BaseModel):
+- :59 class PronounceRequest(BaseModel):
+- :64 class RuleRequest(BaseModel):
+- :6 CREATE TABLE channels_new (
+- :27 CREATE TABLE user_limits (
+- :33 CREATE TABLE gemini_usage (
+- :25 class FactCheckDraft(BaseModel):
+- :20 con.execute("CREATE TABLE lib_assets (id INTEGER PRIMARY KEY, kind TEXT, name TEXT, path TEXT, license TEXT)")
+- :10 con.execute("CREATE TABLE videos (id INTEGER PRIMARY KEY, seo_json TEXT, run_dir TEXT, status TEXT)")
+- :27 con.execute("CREATE TABLE videos (id INTEGER PRIMARY KEY, published_at TEXT)")
+- :9 con.execute("CREATE TABLE gemini_usage (user_id TEXT NOT NULL, day TEXT NOT NULL, "
+- :57 class S(BaseModel):
+- :11 con.execute("CREATE TABLE videos (id INTEGER, title TEXT, user_id TEXT, access_token TEXT)")
+- :12 con.execute("CREATE TABLE settings (k TEXT, v TEXT)")
+- :13 con.execute("CREATE TABLE t (x INTEGER)")
+- :70 con.execute("CREATE TABLE videos (id INTEGER PRIMARY KEY, seo_json TEXT, run_dir TEXT, status TEXT)")
+- :59 "class Settings(BaseSettings):\n    gemini_api_key: str = ''\n    video_width: int = 1080\n"
+- :10 class Answer(BaseModel):
+- :15 con.execute("CREATE TABLE videos (id INTEGER PRIMARY KEY, published_at TEXT)")
+- :17 con.execute("CREATE TABLE gemini_usage (user_id TEXT, day TEXT, requests INTEGER)")
+- :49 class LongConfig(BaseModel):
+- :71 class SeriesStyle(BaseModel):
+- :80 class ChapterPlan(BaseModel):
+- :86 class Outline(BaseModel):
+- :92 class ChapterDraft(BaseModel):
+- :96 class ChapterInfo(BaseModel):
+- :103 class LongScript(BaseModel):
+- :16 class ClipReport(BaseModel):
+- :24 class ClipCandidate(BaseModel):
+- :38 class SceneClip(BaseModel):
+- :9 class Settings(BaseSettings):
+
+## 8. Tests
+- test files: 212
+- backups_local\test_dashboard_publish.backup.py
+- scripts\fix_pipeline_test.py
+- scripts\fix_split_test.py
+- scripts\patch_test.py
+- scripts\pronounce_test.py
+- tests\test_admin_role.py
+- tests\test_agents.py
+- tests\test_ai_image.py
+- tests\test_analytics_insights.py
+- tests\test_api.py
+- tests\test_api_key.py
+- tests\test_asset_index.py
+- tests\test_asset_licenses.py
+- tests\test_asset_routes.py
+- tests\test_audio_mix.py
+- tests\test_auth.py
+- tests\test_background.py
+- tests\test_branding.py
+- tests\test_branding_step17b.py
+- tests\test_branding_wiring.py
+- tests\test_bundle_code.py
+- tests\test_captions.py
+- tests\test_captions_multilingual.py
+- tests\test_captions_source.py
+- tests\test_captions_srt.py
+- tests\test_category.py
+- tests\test_channels_report.py
+- tests\test_charts.py
+- tests\test_chat_assistant.py
+- tests\test_comment_drafts.py
+- tests\test_compliance.py
+- tests\test_compliance_part2.py
+- tests\test_config.py
+- tests\test_content_audit.py
+- tests\test_cors.py
+- tests\test_create_duration.py
+- tests\test_create_page.py
+- tests\test_create_validate.py
+- tests\test_credits_providers.py
+- tests\test_dashboard_api_client.py
+- tests\test_dashboard_app.py
+- tests\test_dashboard_helpers.py
+- tests\test_dashboard_ops.py
+- tests\test_dashboard_publish.py
+- tests\test_dashboard_ui.py
+- tests\test_dashboard_variations.py
+- tests\test_db.py
+- tests\test_db_production.py
+- tests\test_db_publish.py
+- tests\test_db_users.py
+- tests\test_documentary.py
+- tests\test_fact_check.py
+- tests\test_fact_check_api.py
+- tests\test_fact_check_run.py
+- tests\test_fonts.py
+- tests\test_frontend_assets.py
+- tests\test_frontend_calendar.py
+- tests\test_frontend_channels.py
+- tests\test_frontend_design.py
+- tests\test_frontend_docnews.py
+- tests\test_frontend_files.py
+- tests\test_frontend_gemini_key.py
+- tests\test_frontend_long.py
+- tests\test_frontend_modules.py
+- tests\test_frontend_multi.py
+- tests\test_frontend_notifications.py
+- tests\test_frontend_ops_pages.py
+- tests\test_frontend_repurpose.py
+- tests\test_frontend_scene_edit.py
+- tests\test_frontend_shayari.py
+- tests\test_frontend_shayari_draft.py
+- tests\test_gemini_client.py
+- tests\test_gemini_count.py
+- tests\test_gemini_limit.py
+- tests\test_isolation.py
+- tests\test_jobcontrol.py
+- tests\test_job_routes.py
+- tests\test_legal_docs.py
+- tests\test_library_routes.py
+- tests\test_limits.py
+- tests\test_login_support.py
+- tests\test_long_api.py
+- tests\test_long_autoapprove.py
+- tests\test_long_clips.py
+- tests\test_long_clip_check.py
+- tests\test_long_factcheck.py
+- tests\test_long_narration_retry.py
+- tests\test_long_package.py
+- tests\test_long_pipeline.py
+- tests\test_long_quality.py
+- tests\test_long_render.py
+- tests\test_long_script.py
+- tests\test_long_series.py
+- tests\test_maintenance.py
+- tests\test_multilingual_script.py
+- tests\test_multilingual_seo.py
+- tests\test_multitopic.py
+- tests\test_multitopic_ai.py
+- tests\test_multitopic_gen.py
+- tests\test_multitopic_state.py
+- tests\test_multi_panel.py
+- tests\test_multi_regression.py
+- tests\test_multi_routes.py
+- tests\test_multi_time.py
+- tests\test_music.py
+- tests\test_news_core.py
+- tests\test_news_gen.py
+- tests\test_news_panel.py
+- tests\test_news_pipeline.py
+- tests\test_news_regression.py
+- tests\test_news_routes.py
+- tests\test_news_voice_render.py
+- tests\test_notifications.py
+- tests\test_notify.py
+- tests\test_oauth_google.py
+- tests\test_originality.py
+- tests\test_pexels.py
+- tests\test_pipeline.py
+- tests\test_pixabay.py
+- tests\test_production.py
+- tests\test_production_api.py
+- tests\test_profiles_regression.py
+- tests\test_projects.py
+- tests\test_projects_page.py
+- tests\test_project_routes.py
+- tests\test_public_guard.py
+- tests\test_publisher.py
+- tests\test_publish_api.py
+- tests\test_quality.py
+- tests\test_quality_caption_mode.py
+- tests\test_readme_env_scan.py
+- tests\test_readme_tool.py
+- tests\test_readme_update.py
+- tests\test_redo.py
+- tests\test_redo_api.py
+- tests\test_repurpose.py
+- tests\test_scene_edit.py
+- tests\test_scene_render.py
+- tests\test_scene_routes.py
+- tests\test_scheduler.py
+- tests\test_seo.py
+- tests\test_settings.py
+- tests\test_sfx.py
+- tests\test_shayari_audiofp.py
+- tests\test_shayari_captions.py
+- tests\test_shayari_checklist.py
+- tests\test_shayari_draft.py
+- tests\test_shayari_draft_fix.py
+- tests\test_shayari_draft_routes.py
+- tests\test_shayari_emotion.py
+- tests\test_shayari_foundation.py
+- tests\test_shayari_grounded.py
+- tests\test_shayari_music.py
+- tests\test_shayari_page.py
+- tests\test_shayari_pipeline.py
+- tests\test_shayari_pronounce.py
+- tests\test_shayari_regression.py
+- tests\test_shayari_resume.py
+- tests\test_shayari_routes.py
+- tests\test_shayari_scenes.py
+- tests\test_shayari_seo.py
+- tests\test_shayari_similarity.py
+- tests\test_shayari_sindhi.py
+- tests\test_shayari_sindhi_gate.py
+- tests\test_shayari_sindhi_letters.py
+- tests\test_shayari_sindhi_style.py
+- tests\test_shayari_tarannum.py
+- tests\test_shayari_text.py
+- tests\test_shayari_trim.py
+- tests\test_shayari_videos_route.py
+- tests\test_shayari_voice.py
+- tests\test_short_clips.py
+- tests\test_skin.py
+- tests\test_social_presets.py
+- tests\test_social_routes.py
+- tests\test_step119_121.py
+- tests\test_storyboard.py
+- tests\test_story_data.py
+- tests\test_story_panel.py
+- tests\test_story_pipeline.py
+- tests\test_story_routes.py
+- tests\test_supabase_auth.py
+- tests\test_supabase_login.py
+- tests\test_system_routes.py
+- tests\test_task25_research.py
+- tests\test_task27_visuals.py
+- tests\test_task28_narration.py
+- tests\test_task33_config.py
+- tests\test_theme.py
+- tests\test_theme_light.py
+- tests\test_thumbnail.py
+- tests\test_thumbnail_complex.py
+- tests\test_thumb_ab.py
+- tests\test_token_crypto.py
+- tests\test_trends.py
+- tests\test_tts.py
+- tests\test_tts_cache.py
+- tests\test_tts_retry.py
+- tests\test_usage.py
+- tests\test_variations.py
+- tests\test_veo_clip.py
+- tests\test_videos_page.py
+- tests\test_video_editor.py
+- tests\test_video_editor_audio.py
+- tests\test_video_manage.py
+- tests\test_voice_and_clip_fixes.py
+- tests\test_voice_library.py
+- tests\test_voice_library_panel.py
+- tests\test_youtube.py
+- tests\test_youtube_stats.py
+- tests\test_youtube_web.py
+- tests\test_yt_connect.py
+
+## 9. SHAYARI / POETRY references (remove list)
+- README.md: 90 matches
+- readme1.md: 1 matches
+- app\api\main.py: 2 matches
+- app\api\shayari_routes.py: 34 matches
+- app\services\compliance.py: 4 matches
+- app\services\quality.py: 1 matches
+- app\services\shayari_captions.py: 5 matches
+- app\services\shayari_checklist.py: 10 matches
+- app\services\shayari_core.py: 9 matches
+- app\services\shayari_draft.py: 9 matches
+- app\services\shayari_emotion.py: 7 matches
+- app\services\shayari_grounded.py: 6 matches
+- app\services\shayari_ledger.py: 7 matches
+- app\services\shayari_music.py: 9 matches
+- app\services\shayari_pipeline.py: 23 matches
+- app\services\shayari_scenes.py: 6 matches
+- app\services\shayari_seo.py: 9 matches
+- app\services\shayari_similarity.py: 9 matches
+- app\services\shayari_sindhi.py: 13 matches
+- app\services\shayari_text.py: 10 matches
+- app\services\shayari_voice.py: 14 matches
+- app\services\voice_library.py: 2 matches
+- assets\cache\pixabay_search\book_romantic_6ece0535.json: 1 matches
+- assets\cache\pixabay_search\hand_writing_chalkboard_a4749913.json: 1 matches
+- assets\cache\pixabay_search\hand_writing_paper_3208381a.json: 1 matches
+- assets\cache\pixabay_search\old_leather_book_383dad83.json: 1 matches
+- assets\cache\pixabay_search\old_paper_document_c5054f26.json: 1 matches
+- assets\cache\pixabay_search\open_old_book_56fa9937.json: 1 matches
+- assets\cache\pixabay_search\silent_night_01e4bd63.json: 1 matches
+- assets\cache\pixabay_search\solar_wind_impact_19c7b177.json: 1 matches
+- assets\cache\pixabay_search\strong_wind_destruction_cgi_5365c8d9.json: 1 matches
+- assets\cache\pixabay_search\vintage_typewriter_typing_6d9660e6.json: 1 matches
+- assets\cache\pixabay_search\wind_erosion_animation_797d7fbd.json: 1 matches
+- backups_local\step115k\Shayari.jsx: 26 matches
+- backups_local\step115k\shayari_routes.py: 34 matches
+- dashboard\shayari_draft_panel.py: 6 matches
+- dashboard\shayari_page.py: 23 matches
+- dashboard\shayari_panel.py: 8 matches
+- dashboard\skin.py: 1 matches
+- dashboard\streamlit_app.py: 5 matches
+- dashboard\theme_light.py: 1 matches
+- dashboard\ui.py: 1 matches
+- data\backups\README_before_audit.md: 61 matches
+- data\backups\README_before_B2.md: 61 matches
+- data\backups\README_before_sort_20261125_183222.md: 62 matches
+- data\backups\README_before_sort_20261125_234751.md: 62 matches
+- data\backups\README_before_sort_20261126_012200.md: 65 matches
+- data\backups\README_before_sort_20261126_013335.md: 65 matches
+- data\backups\README_before_sort_20261126_014227.md: 66 matches
+- data\backups\README_before_sort_20261126_115331.md: 72 matches
+- data\backups\README_before_sort_20261126_220915.md: 90 matches
+- frontend\src\App.jsx: 2 matches
+- frontend\src\pages\Shayari.jsx: 26 matches
+- scripts\accept_shayari.py: 10 matches
+- scripts\check_shayari_grounded.py: 3 matches
+- scripts\inspect_wav.py: 1 matches
+- scripts\pronounce_test.py: 1 matches
+- scripts\shayari_draft.py: 9 matches
+- scripts\shayari_music_preview.py: 4 matches
+- scripts\sindhi_units.py: 1 matches
+- scripts\try_gemini_tts.py: 1 matches
+- scripts\try_shayari.py: 5 matches
+- scripts\try_sindhi_style.py: 5 matches
+- tests\test_frontend_docnews.py: 1 matches
+- tests\test_frontend_modules.py: 1 matches
+- tests\test_frontend_shayari.py: 8 matches
+- tests\test_frontend_shayari_draft.py: 6 matches
+- tests\test_multi_regression.py: 4 matches
+- tests\test_news_regression.py: 1 matches
+- tests\test_quality_caption_mode.py: 1 matches
+- tests\test_shayari_audiofp.py: 1 matches
+- tests\test_shayari_captions.py: 5 matches
+- tests\test_shayari_checklist.py: 3 matches
+- tests\test_shayari_draft.py: 8 matches
+- tests\test_shayari_draft_fix.py: 2 matches
+- tests\test_shayari_draft_routes.py: 25 matches
+- tests\test_shayari_emotion.py: 7 matches
+- tests\test_shayari_foundation.py: 4 matches
+- tests\test_shayari_grounded.py: 3 matches
+- tests\test_shayari_music.py: 8 matches
+- tests\test_shayari_page.py: 4 matches
+- tests\test_shayari_pipeline.py: 8 matches
+- tests\test_shayari_pronounce.py: 1 matches
+- tests\test_shayari_regression.py: 15 matches
+- tests\test_shayari_resume.py: 5 matches
+- tests\test_shayari_routes.py: 11 matches
+- tests\test_shayari_scenes.py: 7 matches
+- tests\test_shayari_seo.py: 7 matches
+- tests\test_shayari_similarity.py: 3 matches
+- tests\test_shayari_sindhi.py: 5 matches
+- tests\test_shayari_sindhi_gate.py: 4 matches
+- tests\test_shayari_sindhi_letters.py: 2 matches
+- tests\test_shayari_sindhi_style.py: 2 matches
+- tests\test_shayari_tarannum.py: 2 matches
+- tests\test_shayari_text.py: 4 matches
+- tests\test_shayari_trim.py: 1 matches
+- tests\test_shayari_videos_route.py: 6 matches
+- tests\test_shayari_voice.py: 12 matches
+- tests\test_skin.py: 1 matches
+
+## 10. Key config / deps
+- requirements.txt found (requirements.txt)
+- .env.example found (.env.example)
+- README.md found (README.md)
+
+```
+fastapi==0.163.2
+uvicorn[standard]
+streamlit==1.60.0
+google-genai
+edge-tts
+httpx
+python-dotenv
+pydantic
+pydantic-settings
+pillow
+tenacity
+apscheduler
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+pytest
+cryptography
+numpy
+```
