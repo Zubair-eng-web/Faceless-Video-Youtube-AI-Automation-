@@ -1,13 +1,13 @@
 # Faceless Video AI
 
-Ek topic se publish-ready YouTube video: research, script, voiceover, visuals, editing, captions, thumbnail, SEO, fact-check, quality check aur publishing. **Shorts (9:16) ka workflow implement hai.** **Long-form (16:9, 10-20 minute) ka end-to-end workflow bhi taiyar hai: research se render, QA, YouTube package aur publish tak.**
+One topic to a publish-ready YouTube video: research, script, voiceover, visuals, editing, captions, thumbnail, SEO, fact-check, quality check and publishing. **The Shorts (9:16) workflow is implemented.** **The long-form (16:9, 10-20 minute) workflow is also ready end to end: from research to render, QA, YouTube package and publishing.**
 
-Status: 110 long-form upgrade tasks complete; 1 remaining.
+Status: 111 long-form upgrade tasks complete; 1 remaining.
 
-## Progress ek nazar mein
+## Progress at a glance
 
 <!-- PROGRESS-START -->
-**Complete: 110 | Remaining: 1 | Backlog: 6** (111 planned tasks, 99% complete)
+**Complete: 111 | Remaining: 1 | Backlog: 6** (112 planned tasks, 99% complete)
 
 Tests: 1412 (`python -m pytest tests -q`)
 <!-- PROGRESS-END -->
@@ -16,31 +16,31 @@ The task list below is the current long-form implementation scope. Previous long
 
 ---
 
-## 1. Ye project kya karta hai
+## 1. What this project does
 
-Aap topic (ya sirf niche, jaise "space facts") dete hain aur system khud kaam karta hai. Insani step sirf **review aur Approve** hai, taake ghalat facts wali video khud publish na ho.
+You give a topic (or just a niche, like "space facts") and the system does the rest. The only human step is **review and Approve**, so a video with wrong facts is never published automatically.
 
-**Shorts mode (taiyar):**
-- Gemini se script aur scenes (English, Hindi, Urdu, Arabic, Spanish, French)
-- Edge TTS se voiceover, har lafz ke timestamp ke saath
-- Pixabay se clips, FFmpeg se 9:16 video: transitions, animated word-by-word captions, mood ke mutabiq music (voice ke waqt halki), sound effects
-- Channel ki branding: caption ke rang, logo, intro/outro
+**Shorts mode (ready):**
+- Script and scenes from Gemini (English, Hindi, Urdu, Arabic, Spanish, French)
+- Voiceover with Edge TTS, with a timestamp for every word
+- Clips from Pixabay, 9:16 video with FFmpeg: transitions, animated word-by-word captions, mood-matched music (quieter under the voice), sound effects
+- Channel branding: caption colors, logo, intro/outro
 - Fact-check, SEO (title, description, hashtags, tags), thumbnail, quality check
-- Dashboard se review: script edit, clip badalna, dobara banana, Approve/Reject
-- YouTube par publish ya schedule, roz ki limit, auto production, trend research, analytics aur AI recommendations
-- Multi-channel (har channel ki niche, language, voice, schedule, branding) aur ek topic ki kai languages mein variations
+- Review from the dashboard: edit script, swap clips, regenerate, Approve/Reject
+- Publish or schedule on YouTube, daily limit, auto production, trend research, analytics and AI recommendations
+- Multi-channel (niche, language, voice, schedule and branding per channel) and multi-language variations of one topic
 
-**Long-form mode (taiyar; ek asli 9.8 minute ki 1920x1080 episode se verify):**
-- Target 10-20 minute ki 16:9 (1920x1080) educational, documentary ya storytelling videos banana hai
-- Pehle outline, phir chapter by chapter script, har chapter ka alag fact-check (Google Search grounding)
-- Scene breakdown aur landscape clips collect karne ka code maujood hai; clip collection mein repetition kam karne aur resume ki support hai
-- Baqi kaam section 13.2 (public publishing) aur 13.3 (backlog) mein hai.
+**Long-form mode (ready; verified with a real 9.8-minute 1920x1080 episode):**
+- Targets 10-20 minute 16:9 (1920x1080) educational, documentary or storytelling videos
+- Outline first, then a chapter-by-chapter script, with a separate fact-check per chapter (Google Search grounding)
+- Scene breakdown and landscape clip collection, with less repetition and resume support
+- Remaining work is in section 13.2 (public publishing) and 13.3 (backlog).
 
 ## 2. Flow
 
 Topic -> research -> script -> scenes -> voiceover -> clips -> edit/render -> captions -> thumbnail + SEO -> fact-check aur quality check -> review (Approve) -> publish ya schedule.
 
-Har video ka apna folder banta hai: `output/runs/<waqt>_<topic>/` (video, thumbnail, captions, storyboard, voiceover, clips, seo, quality, result ki JSON files).
+Each video gets its own folder: `output/runs/<time>_<topic>/` (JSON files for video, thumbnail, captions, storyboard, voiceover, clips, seo, quality, result).
 
 ## 3. Tech stack
 
@@ -48,7 +48,7 @@ Har video ka apna folder banta hai: `output/runs/<waqt>_<topic>/` (video, thumbn
 |---|---|---|
 | AI | Google Gemini (`google-genai`) | Model `.env` se; Google Search grounding fact-check ke liye |
 | Backend | Python + FastAPI + Uvicorn | |
-| Voiceover | Edge TTS | Free, key nahi chahiye, word timestamps |
+| Voiceover | Edge TTS | Free, no key needed, word timestamps |
 | Stock footage | Pixabay API | Free key |
 | Video editing | FFmpeg + subprocess | |
 | Captions | ASS format | Word-by-word highlight, Hindi/Urdu/Arabic shaping (libass) |
@@ -59,9 +59,9 @@ Har video ka apna folder banta hai: `output/runs/<waqt>_<topic>/` (video, thumbn
 | Scheduler | APScheduler | Auto publish aur auto production |
 | Tests | pytest | Asli API calls nahi, sab fake |
 
-## 4. Features ki halat
+## 4. Feature status
 
-### 4.1 Shuru ke 16 features
+### 4.1 The first 16 features
 
 | # | Feature | Halat | Note |
 |---|---|---|---|
@@ -71,14 +71,14 @@ Har video ka apna folder banta hai: `output/runs/<waqt>_<topic>/` (video, thumbn
 | 4 | Automated Voiceover | DONE | Edge TTS |
 | 5 | Smart Stock Video | DONE | Pixabay |
 | 6 | Automatic Video Editing | DONE | FFmpeg |
-| 7 | Animated Captions | DONE | 6 zabanen |
-| 8 | Background Music & SFX | DONE | Mood ke mutabiq music, ducking, whoosh (Step 15) |
+| 7 | Animated Captions | DONE | 6 languages |
+| 8 | Background Music & SFX | DONE | Mood-matched music, ducking, whoosh (Step 15) |
 | 9 | Thumbnail & SEO | DONE | |
-| 10 | Multiple Variations | DONE | Ek topic ki kai languages (Step 14) |
-| 11 | AI Quality Checker | DONE | Technical jaanch aur fact-check |
+| 10 | Multiple Variations | DONE | One topic in several languages (Step 14) |
+| 11 | AI Quality Checker | DONE | Technical checks and fact-check |
 | 12 | Multilingual Videos | DONE | Hindi, Urdu, Arabic, English, Spanish, French |
 | 13 | Autonomous Publishing | DONE | YouTube (subject to audit restrictions). Other platforms are not supported |
-| 14 | Content Scheduling | DONE | Publish aur production schedule |
+| 14 | Content Scheduling | DONE | Publish and production schedule |
 | 15 | Analytics & Optimization | DONE | Views, likes, AI recommendations |
 | 16 | Multi-Channel Management | DONE | Niche, language, voice, schedule, branding |
 
@@ -88,16 +88,16 @@ The codebase already includes outline-and-chapter script generation, chapter-lev
 
 ### 4.3 Multi-Topic Video Builder (Long-form)
 
-Sirf **Create Video** page par: Long chunein, phir "Multi-Topic Builder". Single topic aur Short pehle jaise hain.
+Only on the **Create Video** page: choose Long, then "Multi-Topic Builder". Single topic and Short work as before.
 
-- Duration 10, 15 ya 20 minute; main topic; 1 se 8 subtopics (add, edit, remove, up/down reorder, AI suggestions)
-- Har topic ka waqt: AI complexity ke hisaab se baantta hai, aap manually badal sakte hain; total hamesha video ki duration ke barabar rehta hai, har topic kam az kam 60 second
-- Outline preview banta hai; title, hook, summary aur key points edit kar sakte hain. Koi bhi edit approval hata deta hai; approve ke baghair generation shuru nahi hoti (API par bhi 409)
-- Generation: har topic ek chapter, ek connected script, continuous narration, scenes aur transitions, ek final video. Maujooda Gemini key, voice, clips, captions aur render services use hoti hain
-- Failed topic ka retry: har topic ka script alag file (`long_chapter_XX.json`) mein save hota hai, resume par sirf failed topic dobara banta hai
-- Video ban kar `ready` hoti hai; Approve aur Publish pehle ki tarah Videos page se
+- Duration 10, 15 or 20 minutes; main topic; 1 to 8 subtopics (add, edit, remove, up/down reorder, AI suggestions)
+- Time per topic: AI splits it by complexity and you can adjust it manually; the total always equals the video duration, and each topic gets at least 60 seconds
+- An outline preview is generated; you can edit title, hook, summary and key points. Any edit clears the approval; generation does not start without approval (the API also returns 409)
+- Generation: each topic becomes one chapter, one connected script, continuous narration, scenes and transitions, and one final video. It uses the existing Gemini key, voice, clips, captions and render services
+- Retrying a failed topic: each topic's script is saved in its own file (`long_chapter_XX.json`); on resume only the failed topic is regenerated
+- The finished video becomes `ready`; Approve and Publish work as before from the Videos page
 - Files: `app/services/multitopic*.py`, `app/api/multi_routes.py`, `dashboard/multi_panel.py`. Routes: `/multi/suggest`, `/multi/plan`, `/multi/outline`, `/multi/start`, `/videos/{id}/multi`, `/videos/{id}/multi/resume`
-- Multi-topic video ka retry Create Video ke panel se karein; Long-form page ka Resume single-topic pipeline chalata hai
+- Retry a multi-topic video from the Create Video panel; the Long-form page's Resume runs the single-topic pipeline
 
 ## 5. Folder structure
 
@@ -111,12 +111,12 @@ dashboard/     api_client, auth_ui, charts, chat_page, create_page, documentary_
 ```
 <!-- AUTO-STRUCTURE-END -->
 
-Baqi folders: `frontend/` (React, Task 114), `tests/`, `scripts/` (aur `scripts/archive/` purani ek-baar-wali scripts), `assets/` (fonts, music, cache), `data/` (SQLite, YouTube tokens), `output/` (har video ka folder).
+Other folders: `frontend/` (React, Task 114), `tests/`, `scripts/` (and `scripts/archive/` for old one-time scripts), `assets/` (fonts, music, cache), `data/` (SQLite, YouTube tokens), `output/` (one folder per video).
 
-## 6. Setup (ek baar)
+## 6. Setup (one time)
 
-1. Zarurat: Python 3.11+, FFmpeg (`ffmpeg` aur `ffprobe` PATH mein; multilingual captions ke liye libass/harfbuzz/fribidi wala build), VS Code ka PowerShell terminal.
-2. Project root mein virtual environment banayen aur dependencies install karein:
+1. Requirements: Python 3.11+, FFmpeg (`ffmpeg` and `ffprobe` on PATH; for multilingual captions use a build with libass/harfbuzz/fribidi), the VS Code PowerShell terminal.
+2. Create a virtual environment in the project root and install the dependencies:
 
    ```powershell
    python -m venv .venv
@@ -125,14 +125,14 @@ Baqi folders: `frontend/` (React, Task 114), `tests/`, `scripts/` (aur `scripts/
    pip install -r requirements.txt
    ```
 
-3. `.env.example` ki copy `.env` banayen aur `GEMINI_API_KEY` aur `PIXABAY_API_KEY` set karein:
+3. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` and `PIXABAY_API_KEY`:
 
    ```powershell
    Copy-Item .env.example .env
    ```
 
-   Gemini key dashboard ke key manager se bhi set ki ja sakti hai, jab API aur dashboard chal rahe hon.
-4. FFmpeg aur Python dependencies check karein: `python check_env.py`.
+   The Gemini key can also be set from the dashboard key manager while the API and dashboard are running.
+4. Check FFmpeg and the Python dependencies: `python check_env.py`.
 
 ### Supabase Google Sign-In (local)
 
@@ -163,21 +163,21 @@ Google Sign-In uses a Google OAuth **Web application** client configured as a Su
 
 Google Cloud Console and Supabase Dashboard settings are external to this repository; verify/save them manually. `GOOGLE_LOGIN` only displays the button and does not configure either console.
 
-## 7. Kaise chalayen
+## 7. How to run
 
-Pehle `.\.venv\Scripts\Activate.ps1`. Aham commands:
+First run `.\.venv\Scripts\Activate.ps1`. Key commands:
 
-| Kaam | Command |
+| Task | Command |
 |---|---|
 | Tests | `python -m pytest tests -q` |
-| Ek command se Shorts video | `python -m scripts.make_video "topic"` (`--niche`, `--language`, `--seconds`, `--voice`) |
+| Shorts video with one command | `python -m scripts.make_video "topic"` (`--niche`, `--language`, `--seconds`, `--voice`) |
 | API server | `python -m uvicorn app.api.main:create_app --factory --port 8001` |
 | Dashboard | `python -m streamlit run dashboard/streamlit_app.py` (http://localhost:8501) |
-| Dono ek saath | `powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1` |
-| YouTube channel connect | `python -m scripts.connect_youtube 1` |
-| README ki halat | `python -m scripts.readme_tool status` |
+| Both together | `powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1` |
+| Connect a YouTube channel | `python -m scripts.connect_youtube 1` |
+| README status | `python -m scripts.readme_tool status` |
 
-Saari scripts (khud banti hai):
+All scripts (auto-generated):
 
 <!-- AUTO-SCRIPTS-START -->
 | Command | Kaam |
@@ -230,6 +230,7 @@ Saari scripts (khud banti hai):
 | `python -m scripts.thumb_ab` | Thumbnail A/B. Usage: |
 | `python -m scripts.translate_api_messages` | API error messages Roman Urdu -> English (app/api/*.py). Pehle backup banata hai. |
 | `python -m scripts.translate_publisher` | - |
+| `python -m scripts.translate_readme` | README hand-written lines: Roman Urdu -> English. Makes a backup first. |
 | `python -m scripts.try_ai_image` | Live test: Gemini se ek AI image + Ken Burns clip. 1 Gemini image request lagti hai. |
 | `python -m scripts.try_analytics` | Live test: published videos ke stats YouTube se lena (youtube.readonly permission chahiye). |
 | `python -m scripts.try_audio_graph` | Live test: asli FFmpeg par ducking + sfx wala audio graph chalakar dekhna ke syntax theek hai. |
@@ -267,9 +268,9 @@ Saari scripts (khud banti hai):
 | `python -m scripts.usage_report` | Usage report: python -m scripts.usage_report. Kuch badalta nahi. |
 <!-- AUTO-SCRIPTS-END -->
 
-Video dekhne ke liye browser ya Windows ka default player use karein. VS Code ka preview mp4 ki awaaz nahi chalata.
+To watch a video use the browser or the Windows default player. The VS Code preview does not play mp4 audio.
 
-## 8. API endpoints (khud banta hai)
+## 8. API endpoints (auto-generated)
 
 API docs: http://127.0.0.1:8001/docs
 
@@ -456,7 +457,7 @@ The library includes 17 MP3s from Mixkit's free-stock-music catalog and the exis
 
 Automatic mode analyzes the storyboard title, hook, and individual scene narration with local keyword-weighted mood scoring (no extra AI/API request); when scene moods change, FFmpeg crossfades between suitable licensed tracks. Each segment is looped/trimmed to its exact scene-group duration, faded at its boundaries, mixed below narration, and optionally sidechain-ducked. Each render records the selected track(s), source, license, mood, and timeline in `music_selection.json`. Preferences are stored in browser local storage; use **Music Library** to change them.
 
-## 10. Settings (`.env` aur environment variables)
+## 10. Settings (`.env` and environment variables)
 
 <!-- AUTO-ENV-START -->
 | Variable | Default | Kahan |
@@ -544,33 +545,33 @@ Automatic mode analyzes the storyboard title, hook, and individual scene narrati
 | `YOUTUBE_REDIRECT_URI` | - | app/services/youtube_web.py |
 <!-- AUTO-ENV-END -->
 
-Dhyan rakhein:
-- **`AUTO_PUBLISH=true`** ho to schedule wali approved videos khud YouTube par upload hoti hain.
-- **`AUTO_PRODUCE=true`** ho to server chalte waqt jin channels ka schedule 0 se zyada ho, un ki videos khud banti hain aur Gemini quota kharch hoti hai.
-- Ek key `.env` mein ek hi dafa likhein.
-- Lambi videos ki settings `LONG_*` variables se hoti hain.
-- `FRONTEND_ORIGINS` (default `http://localhost:5173`) React frontend ke CORS ke liye hai. `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (alerts) aur `TRENDS_REGION` optional hain; `.env.example` mein comment ke taur par hain.
-- Long-form uploads `long_package.json` ke metadata se category 27 (Education) lagati hain; Shorts category 22 par hi rehti hain.
-- **`LONG_AUTO_APPROVE=true`** ho to long-form video `ready` hote hi khud approve aur schedule hoti hai (`needs_review` kabhi khud upload nahi hoti). Default band hai.
+Please note:
+- With **`AUTO_PUBLISH=true`**, approved videos that are scheduled are uploaded to YouTube automatically.
+- With **`AUTO_PRODUCE=true`**, while the server runs, channels with a schedule above 0 produce videos automatically and use up Gemini quota.
+- Write each key only once in `.env`.
+- Long-video settings use the `LONG_*` variables.
+- `FRONTEND_ORIGINS` (default `http://localhost:5173`) is for the React frontend CORS. `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (alerts) and `TRENDS_REGION` are optional; they appear as comments in `.env.example`.
+- Long-form uploads use category 27 (Education) from the `long_package.json` metadata; Shorts stay on category 22.
+- With **`LONG_AUTO_APPROVE=true`**, a long-form video is approved and scheduled automatically as soon as it is `ready` (`needs_review` is never uploaded automatically). Off by default.
 
-## 11. YouTube ki setup aur limits
+## 11. YouTube setup and limits
 
-1. Google Cloud mein project banayen, **YouTube Data API v3** Enable karein.
-2. **Google Auth Platform:** External, scopes `youtube.upload` aur `youtube.readonly`, phir **Publish app** (warna token 7 din mein expire hota hai).
-3. **Desktop app** client ki JSON `client_secret.json` naam se project folder mein rakhein.
-4. `python -m scripts.connect_youtube <channel id>` chalayen.
+1. Create a project in Google Cloud and enable **YouTube Data API v3**.
+2. **Google Auth Platform:** External, scopes `youtube.upload` and `youtube.readonly`, then **Publish app** (otherwise the token expires in 7 days).
+3. Save the **Desktop app** client JSON as `client_secret.json` in the project folder.
+4. Run `python -m scripts.connect_youtube <channel id>`.
 
-Limits (YouTube ke docs ke mutabiq):
-- Naye API projects jab tak compliance audit pass na karein, unki upload ki hui videos **private** rehti hain.
-- Ek upload lagbhag 1600 quota units leta hai, roz 10,000 units milte hain.
-- 15 minute se lambi videos ke liye channel ka verify hona aam tor par zaroori hota hai.
+Limits (according to the YouTube docs):
+- Until a new API project passes the compliance audit, its uploaded videos stay **private**.
+- One upload costs about 1600 quota units; you get 10,000 units per day.
+- Videos longer than 15 minutes usually require the channel to be verified.
 
 ## 12. Security
 
-- `.env`, `client_secret.json` aur `data/tokens/` kisi ko share na karein aur git mein na dalein.
-- Koi key chat ya screenshot mein share ho jaye to naya bana kar purana band kar dein.
-- API par token login hai (`API_TOKEN` `.env` mein, Step 45). Dashboard khud token bhejta hai. Internet par kholne se pehle HTTPS bhi lagayen.
-- Paid Gemini key ke liye alag Google Cloud project, aur Cloud Billing mein budget alert lagayen.
+- Never share `.env`, `client_secret.json` or `data/tokens/`, and never commit them to git.
+- If a key is shared in a chat or screenshot, create a new one and revoke the old one.
+- The API uses token login (`API_TOKEN` in `.env`, Step 45). The dashboard sends the token itself. Also add HTTPS before exposing it to the internet.
+- For a paid Gemini key, use a separate Google Cloud project and set a budget alert in Cloud Billing.
 
 ## 13. Tasks
 
@@ -689,6 +690,7 @@ Limits (YouTube ke docs ke mutabiq):
 | 141 | English API error messages | app/api detail strings translated via scripts/translate_api_messages.py |
 | 142 | English publisher messages | publisher.py PublishError strings translated |
 | 143 | GitHub push | Clean repo pushed to private GitHub repo |
+| 144 | README English cleanup | Hand-written README sections translated to English via scripts/translate_readme.py |
 <!-- DONE-END -->
 
 ### 13.2 Remaining long-form upgrade tasks
@@ -696,7 +698,7 @@ Limits (YouTube ke docs ke mutabiq):
 <!-- TODO-START -->
 | # | Task | Details | Requirement |
 |---|---|---|---|
-| 54 | Public publishing | Videos abhi private; audit baqi | LONG_AUTO_APPROVE=false, preflight saaf, YouTube compliance audit, phir DEFAULT_PRIVACY=public |
+| 54 | Public publishing | Videos are still private; audit pending | LONG_AUTO_APPROVE=false, preflight clean, YouTube compliance audit, then DEFAULT_PRIVACY=public |
 <!-- TODO-END -->
 
 ### 13.3 Additional backlog
@@ -704,26 +706,26 @@ Limits (YouTube ke docs ke mutabiq):
 <!-- BACKLOG-START -->
 | Item | Details |
 |---|---|
-| Documentary live run | Asli Gemini + Edge TTS ke saath run baqi (Steps 108, 115j) |
-| News aur Talk Show live run | Asli Gemini + Edge TTS ke saath run baqi (Step 107) |
-| Sindhi Gemini TTS live verify | Code maujood, live verify nahi (Step 97) |
-| Grounded web check live verify | Search grounding quota chahiye, free key par 429 (Step 93) |
-| Veo live test | Paid key chahiye (Step 75) |
-| Commercial license verify | Edge TTS UNVERIFIED, Gemini TTS Preview terms; monetization se pehle check |
+| Documentary live run | Run with real Gemini + Edge TTS still pending (Steps 108, 115j) |
+| News and Talk Show live run | Run with real Gemini + Edge TTS still pending (Step 107) |
+| Sindhi Gemini TTS live verify | Code exists, not live-verified (Step 97) |
+| Grounded web check live verify | Needs Search grounding quota, 429 on the free key (Step 93) |
+| Veo live test | Needs a paid key (Step 75) |
+| Commercial license verify | Edge TTS UNVERIFIED, Gemini TTS Preview terms; check before monetization |
 <!-- BACKLOG-END -->
 
-### 13.4 Chhode gaye tasks
+### 13.4 Dropped tasks
 
-| # | Task | Wajah |
+| # | Task | Reason |
 |---|---|---|
-| 62 | Per-user YouTube OAuth | Project sirf ek malik (admin) ke liye hai. Maujooda channel connect flow kaafi hai |
-| 64 | Subscription / Plans | Dusre users nahi hain, is liye zaroorat nahi |
+| 62 | Per-user YouTube OAuth | The project has a single owner (admin). The current channel connect flow is enough |
+| 64 | Subscription / Plans | There are no other users, so it is not needed |
 
-## 14. Mukammal implementation steps
+## 14. Complete implementation steps
 
-Ye steps Shorts pipeline aur uski support services ki implementation history hain. Long-form ke abhi pending tasks upar alag list mein hain.
+These steps are the implementation history of the Shorts pipeline and its support services. The pending long-form tasks are in the separate list above.
 
-| Steps | Mukammal kaam |
+| Steps | Work completed |
 |---|---|
 | 1-2 | Python environment, dependencies/configuration, project structure aur environment checks |
 | 3-5 | Gemini research/script/storyboard, Edge TTS voiceover/timestamps aur Pixabay stock clip search |
@@ -1359,53 +1361,57 @@ Ye steps Shorts pipeline aur uski support services ki implementation history hai
 - node_modules and secrets excluded; history reset to single commit
 - Total 1412 tests.
 
+### Step 144: README English cleanup
+- auto-generated tables and steps log pending
+- Total 1412 tests.
+
 <!-- STEPS-LOG-END -->
 
-## Shayari Studio (Urdu, English; Sindhi sirf apni recording se)
+## Shayari Studio (Urdu, English; Sindhi only with your own recording)
 
-Shayari se 9:16 Short: emotion ka tajziya, awaaz, original music, har sher ka alag visual, misra-by-misra captions, SEO, thumbnail, quality check aur similarity jaanch. Sab kuch `SHAYARI_ENABLED=true` (.env) ke peeche hai. Flag band ho to saare `/shayari` routes 403 dete hain aur sidebar ka page batata hai ke kya karna hai.
+Poetry to a 9:16 Short: emotion analysis, voice, original music, a separate visual for each couplet, couplet-by-couplet captions, SEO, thumbnail, quality check and similarity check. Everything is behind `SHAYARI_ENABLED=true` (.env). When the flag is off, all `/shayari` routes return 403 and the sidebar page explains what to do.
 
-**Chalane ke tareeqe**
-- Dashboard: sidebar mein Shayari Studio (tabs: Naya Video, Meri Videos, Checklist, Madad).
+**Ways to run**
+- Dashboard: Shayari Studio in the sidebar (tabs: New Video, My Videos, Checklist, Help).
 - Terminal: `python -m scripts.try_shayari poem.txt --original --language English`
 - Acceptance: `python -m scripts.accept_shayari samples\poem_urdu.txt --language Urdu --original` (`--resume <run folder>`, `--stop-after voice`, `--recording file.mp3 --i-own-recording`)
 - Web check: `python -m scripts.check_shayari_grounded <run folder>` (1 Gemini request)
-- Sindhi awaaz ki jaanch: `python -m scripts.check_sindhi_voice`
+- Sindhi voice check: `python -m scripts.check_sindhi_voice`
 
-**Rights (zaroori)**: original (apni, tasdeeq ke saath), public domain (shayar ka inteqal, source), licensed ya likhi ijazat. Rights ke baghair koi step nahi chalta. Ye qanooni mashwara nahi, sirf yaad-dehani hai.
+**Rights (required)**: original (your own, with confirmation), public domain (the poet has died, with a source), licensed, or written permission. No step runs without rights. This is not legal advice, only a reminder.
 
-**Publish se pehle**: `shayari_checklist.py` rights, similarity (text, thumbnail, clips, music seed/chords, audio fingerprint), ledger, originality aur Gemini grounded web check dekhta hai, aur 6 manual ticks maangta hai. `compliance.check_compliance` shayari run par ise chalata hai. Har run ka provenance `shayari_ledger.json` mein.
+**Before publishing**: `shayari_checklist.py` checks rights, similarity (text, thumbnail, clips, music seed/chords, audio fingerprint), ledger, originality and the Gemini grounded web check, and asks for 6 manual ticks. `compliance.check_compliance` runs it for Shayari runs. The provenance of every run is in `shayari_ledger.json`.
 
-**Maloom limits**
-- Edge TTS ka license UNVERIFIED likha jata hai. Monetization se pehle Microsoft ke terms ya official Azure Speech check karein.
-- Edge TTS mein Sindhi ki awaaz nahi (318 mein 0). Sindhi ke liye apni recording chahiye. Recording mode mein timing andaze se hoti hai.
-- Sindhi ke liye Gemini TTS ka code maujood hai (Task 97), lekin live verify nahi hua; Gemini TTS ki quota aur lambi awaaz ka masla ho sakta hai.
-- Tarannum-style recitation maujood hai (Task 98); asli gaana (singing) nahi hai, delivery spoken ya tarannum hai.
-- Gemini grounded check ke liye Search grounding ki quota chahiye. Free key par 429 aaya, is liye ye live-verified nahi. Fail ho to checklist mein sirf warning aati hai.
-- Similarity jaanch kisi mashhoor gaane ke khilaf nahi, sirf apni library ke khilaf, aur monetization ki guarantee nahi.
-- Sindhi ka emotion tajziya kam bharosemand ho sakta hai, khud padh kar check karein.
+**Known limits**
+- The Edge TTS license is recorded as UNVERIFIED. Check Microsoft's terms or official Azure Speech before monetization.
+- Edge TTS has no Sindhi voice (0 of 318). Sindhi needs your own recording. In recording mode the timing is estimated.
+- Gemini TTS code exists for Sindhi (Task 97) but is not live-verified; Gemini TTS quota and long audio can be a problem.
+- Tarannum-style recitation is available (Task 98); it is not real singing, the delivery is spoken or tarannum.
+- The Gemini grounded check needs Search grounding quota. It returned 429 on the free key, so it is not live-verified. If it fails, the checklist shows only a warning.
+- The similarity check is not against famous songs, only against your own library, and it does not guarantee monetization.
+- Sindhi emotion analysis can be less reliable; read and verify it yourself.
 
-## 15. Maloom limits
+## 15. Known limits
 
-- Videos abhi sirf private upload hoti hain (audit se pehle), is liye analytics ke numbers kam hote hain.
-- AI kabhi kabhi ghalat facts likh deta hai. Fact-check un ko kam karta hai, khatam nahi. Approve se pehle khud dekhein.
-- Gemini aur Pixabay ki free limits hain. Limits project ke hisab se lagti hain, aur Gemini ki roz ki limit Pacific time ke aadhi raat par reset hoti hai.
-- Pixabay ki shart ke mutabiq search results 24 ghante se zyada cache nahi kiye jate.
-- Music folder (`assets/music`) mein apni royalty-free tracks rakhein, license check kar ke.
-- Windows mein file ka extension chhupa ho to download ki hui JSON ka naam `.json.json` ban sakta hai.
-- Edge TTS (khaas kar Urdu) kabhi kabhi "No audio was received" deta hai. Short mein tts.py 6 koshish karta hai; Long mein ek scene fail ho to poori video fail ho sakti hai. Fail video delete na karein, Resume karein (Task 82).
+- Videos are currently uploaded only as private (before the audit), so analytics numbers are low.
+- AI sometimes writes wrong facts. Fact-check reduces them but does not remove them. Review before you approve.
+- Gemini and Pixabay have free limits. Limits apply per project, and the daily Gemini limit resets at midnight Pacific time.
+- Under Pixabay's terms, search results must not be cached for more than 24 hours.
+- Put your own royalty-free tracks in the music folder (`assets/music`), after checking the license.
+- If file extensions are hidden in Windows, a downloaded JSON may be named `.json.json`.
+- Edge TTS (especially Urdu) sometimes returns "No audio was received". In Shorts, tts.py tries 6 times; in Long, one failed scene can fail the whole video. Do not delete a failed video; use Resume (Task 82).
 
-## 16. Is README ko kaise update karte hain
+## 16. How to update this README
 
-Ye ek hi README hai. Har step ke baad:
-- `python -m scripts.readme_tool complete <number> --title "..." --summary "..." --detail "..."` task ko "Baqi" se "Mukammal" mein le jata hai, steps log mein entry jorta hai aur ginti khud badhata hai.
-- `python -m scripts.readme_tool sync` API routes, dashboard pages, scripts, `.env` variables aur folder structure dobara code se banata hai.
-- `python -m scripts.readme_tool status` progress aur baqi tasks dikhata hai.
+This is the only README. After every step:
+- `python -m scripts.readme_tool complete <number> --title "..." --summary "..." --detail "..."` moves a task from "Remaining" to "Completed", adds a steps-log entry and updates the counts automatically.
+- `python -m scripts.readme_tool sync` regenerates API routes, dashboard pages, scripts, `.env` variables and folder structure from the code.
+- `python -m scripts.readme_tool status` shows progress and remaining tasks.
 
 <!-- ROADMAP-START -->
 ## 17. Roadmap: AI Creator Studio expansion (Steps 123+)
 
-Rules: maujooda kaam nahi toota, koi duplicate module nahi, har step ke baad tests aur README. Naye React pages API restart ke baad chalte hain.
+Rules: do not break existing work, no duplicate modules, tests and README after every step. New React pages work after an API restart.
 
 ### 17.1 Completed
 
@@ -1437,9 +1443,14 @@ Rules: maujooda kaam nahi toota, koi duplicate module nahi, har step ke baad tes
 
 ### 17.3 Known limitations (naye steps)
 
-- Chalti render ko pause nahi kar sakte, sirf cancel.
-- Audio balance sirf source files ka farq hai; final mix ki ducking nahi naapi jati.
-- Thumbnail check OCR nahi karta; text ki jagah nahi dekhta.
+- A running render cannot be paused, only cancelled.
+- Audio balance is only the difference between source files; ducking in the final mix is not measured.
+- The thumbnail check does not use OCR; it does not check where the text is placed.
+- The topic score is a heuristic, not a views prediction.
+- Edge TTS has no Sindhi voice; only validation of your own recording.
+- The API server must be restarted after a restore.
+<!-- ROADMAP-END -->
+
 - Topic score heuristic hai, views ki prediction nahi.
 - Sindhi ke liye Edge TTS awaaz nahi; sirf apni recording ki validation.
 - Restore ke baad API server restart zaroori hai.
