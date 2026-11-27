@@ -2,12 +2,12 @@
 
 Ek topic se publish-ready YouTube video: research, script, voiceover, visuals, editing, captions, thumbnail, SEO, fact-check, quality check aur publishing. **Shorts (9:16) ka workflow implement hai.** **Long-form (16:9, 10-20 minute) ka end-to-end workflow bhi taiyar hai: research se render, QA, YouTube package aur publish tak.**
 
-Status: 109 long-form upgrade tasks complete; 1 remaining.
+Status: 110 long-form upgrade tasks complete; 1 remaining.
 
 ## Progress ek nazar mein
 
 <!-- PROGRESS-START -->
-**Complete: 109 | Remaining: 1 | Backlog: 6** (110 planned tasks, 99% complete)
+**Complete: 110 | Remaining: 1 | Backlog: 6** (111 planned tasks, 99% complete)
 
 Tests: 1412 (`python -m pytest tests -q`)
 <!-- PROGRESS-END -->
@@ -688,6 +688,7 @@ Limits (YouTube ke docs ke mutabiq):
 | 140 | English API and publish messages | PublishButton English errors; API detail strings translated |
 | 141 | English API error messages | app/api detail strings translated via scripts/translate_api_messages.py |
 | 142 | English publisher messages | publisher.py PublishError strings translated |
+| 143 | GitHub push | Clean repo pushed to private GitHub repo |
 <!-- DONE-END -->
 
 ### 13.2 Remaining long-form upgrade tasks
@@ -1352,6 +1353,10 @@ Ye steps Shorts pipeline aur uski support services ki implementation history hai
 
 ### Step 142: English publisher messages
 - api messages re-applied after accidental restore
+- Total 1412 tests.
+
+### Step 143: GitHub push
+- node_modules and secrets excluded; history reset to single commit
 - Total 1412 tests.
 
 <!-- STEPS-LOG-END -->
