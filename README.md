@@ -1,4 +1,5 @@
 #  Faceless-Video-YouTube-AI-Automation
+AI-powered YouTube video automation platform for Shorts, long-form videos, AI Shayari, educational content, documentaries, and multilingual content creation. Built with Python, Gemini AI, FastAPI, FFmpeg, and Streamlit.
 
 One topic to a publish-ready YouTube video: research, script, voiceover, visuals, editing, captions, thumbnail, SEO, fact-check, quality check and publishing. **The Shorts (9:16) workflow is implemented.** **The long-form (16:9, 10-20 minute) workflow is also ready end to end: from research to render, QA, YouTube package and publishing.**
 
