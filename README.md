@@ -1,4 +1,4 @@
-#Faceless-Video-Youtube-AI-Automation 
+#Faceless-Video-YouTube-AI-Automation
 
 One topic to a publish-ready YouTube video: research, script, voiceover, visuals, editing, captions, thumbnail, SEO, fact-check, quality check and publishing. **The Shorts (9:16) workflow is implemented.** **The long-form (16:9, 10-20 minute) workflow is also ready end to end: from research to render, QA, YouTube package and publishing.**
 
